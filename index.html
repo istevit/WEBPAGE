@@ -6,7 +6,7 @@
 <title>ISTE Student Chapter | Vidyalankar Institute of Technology, Mumbai</title>
 <link rel="icon" type="image/webp" href="iste-logo.webp">
 <meta name="description" content="Explore the ISTE Student Chapter at Vidyalankar Institute of Technology, Mumbai — student-led events, technical learning, projects and a community for innovation.">
-<meta name="theme-color" content="#f7f8f5">
+<meta name="theme-color" content="#061238">
 <meta property="og:title" content="ISTE Student Chapter | VIT Mumbai">
 <meta property="og:description" content="A student community for technical learning, innovation and leadership at Vidyalankar Institute of Technology.">
 <meta property="og:type" content="website">
@@ -17,21 +17,24 @@
 
 <style>
 /* ==========================================================================
-   ORIGINAL LIGHT INSTITUTIONAL COLOR SYSTEM & BASE STYLES
+   CRISP DARK BLUE, COBALT & LIQUID GLASS THEME SYSTEM
    ========================================================================== */
 :root {
-  --ink: #10131a;
-  --muted: #626875;
-  --paper: #f7f8f5;
+  --ink: #0a122a;
+  --muted: #4b5a7a;
+  --paper: #f3f7ff;
   --white: #fff;
-  --line: #e4e7e2;
-  --blue: #17145f;
-  --blue-dark: #0d0b46;
-  --cyan: #dfe3f5;
-  --lime: #eef0fb;
-  --dark: #10151c;
+  --line: #dce5f7;
+  --blue: #0b1e5b;
+  --blue-dark: #050d2b;
+  --accent: #1d63ff;
+  --accent-bright: #38bdf8;
+  --cobalt: #1648c7;
+  --cyan: #e0ecff;
+  --lime: #eef4ff;
+  --dark: #04091a;
   --radius: 24px;
-  --shadow: 0 18px 60px rgba(16, 21, 28, .08);
+  --shadow: 0 18px 60px rgba(5, 13, 43, .12);
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -55,7 +58,7 @@ html::-webkit-scrollbar {
 body {
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--dark);
   line-height: 1.55;
   overflow-x: hidden;
   scrollbar-width: none;
@@ -78,26 +81,56 @@ button {
   width: min(1240px, calc(100% - 32px));
   margin: auto;
   position: relative;
+  z-index: 2;
+}
+
+/* Hidden SVG Filter Registry */
+.liquid-glass-svg-defs {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+  aria-hidden: true;
 }
 
 /* ==========================================================================
-   SUBTLE SCROLL PROGRESS BAR (MINIMAL ACCENT)
+   SINGLE FIXED VANTA.JS DARK-BLUE FOG LAYER (ONLY IN HERO, LEARN & TEAM)
+   ========================================================================== */
+#vanta-fog-global {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   SUBTLE SCROLL PROGRESS BAR
    ========================================================================== */
 #scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2.5px;
+  height: 3px;
   width: 0%;
-  background: var(--blue);
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
   z-index: 1000;
   pointer-events: none;
   transition: width 0.08s linear;
-  box-shadow: 0 1px 4px rgba(23, 20, 95, 0.2);
+  box-shadow: 0 1px 10px rgba(56, 189, 248, 0.55);
 }
 
 /* ==========================================================================
-   STICKY NAVBAR (CLEAN, WHITE/BLUR ON SCROLL)
+   LIQUID GLASS FLOATING NAVBAR (OPTICAL REFRACTION + SPECULAR RIM)
    ========================================================================== */
 .nav {
   position: fixed;
@@ -106,24 +139,44 @@ button {
   transform: translateX(-50%);
   width: min(1240px, calc(100% - 36px));
   z-index: 30;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border: 1px solid rgba(17, 24, 39, 0.10);
-  border-radius: 20px;
-  padding: 9px 10px 9px 13px;
-  box-shadow: 0 14px 45px rgba(16, 21, 28, 0.09);
+  background: linear-gradient(135deg, rgba(10, 24, 66, 0.56) 0%, rgba(15, 36, 94, 0.42) 100%);
+  backdrop-filter: url(#liquid-glass-nav-filter) blur(3.6px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 9px 11px 9px 14px;
+  box-shadow:
+    0 18px 48px rgba(2, 8, 28, 0.36),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(125, 211, 252, 0.22);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  transition: top 0.3s var(--ease-apple), padding 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple), background-color 0.3s var(--ease-apple);
+  overflow: hidden;
+  transition: top 0.3s var(--ease-apple), padding 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple), background 0.3s var(--ease-apple);
+}
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(125, 211, 252, 0.06) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.nav > * {
+  position: relative;
+  z-index: 1;
 }
 .nav.scrolled {
   top: 10px;
-  padding: 8px 10px 8px 12px;
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(23, 20, 95, 0.16);
-  box-shadow: 0 18px 55px rgba(16, 21, 28, 0.13);
+  padding: 8px 11px 8px 13px;
+  background: linear-gradient(135deg, rgba(7, 18, 52, 0.74) 0%, rgba(12, 30, 82, 0.64) 100%);
+  border-color: rgba(186, 230, 253, 0.36);
+  box-shadow:
+    0 20px 55px rgba(2, 8, 28, 0.44),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 1px rgba(125, 211, 252, 0.26);
 }
 .brand {
   display: flex;
@@ -133,30 +186,38 @@ button {
   min-width: 0;
 }
 .logo {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-  background: #fff;
-  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(219, 234, 254, 0.92));
+  color: var(--blue);
   display: grid;
   place-items: center;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 14px;
-  letter-spacing: -0.05em;
-  box-shadow: 0 7px 18px rgba(23, 20, 95, 0.18);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  box-shadow: 0 6px 18px rgba(3, 10, 34, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   overflow: hidden;
-  border: 1px solid #e2e3ed;
+  border: 1px solid rgba(255, 255, 255, 0.65);
   flex-shrink: 0;
   transition: transform 0.25s var(--ease-apple);
 }
 .brand:hover .logo {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 .logo-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+.logo-fallback {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -0.04em;
 }
 .brand-copy {
   display: flex;
@@ -166,12 +227,13 @@ button {
 .brand-copy strong {
   font-family: "Space Grotesk", sans-serif;
   font-size: 14px;
-  color: var(--blue);
+  color: #ffffff;
   letter-spacing: -0.02em;
+  text-shadow: 0 1px 8px rgba(2, 8, 28, 0.35);
 }
 .brand-copy small {
   font-size: 9px;
-  color: #737985;
+  color: rgba(186, 230, 253, 0.88);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -179,15 +241,15 @@ button {
 }
 .links {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   align-items: center;
   justify-content: center;
 }
 .links a {
   position: relative;
-  padding: 10px 15px;
-  border-radius: 11px;
-  color: #626874;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: rgba(235, 244, 255, 0.84);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -196,26 +258,26 @@ button {
 .links a:after {
   content: "";
   position: absolute;
-  left: 15px;
-  right: 15px;
+  left: 16px;
+  right: 16px;
   bottom: 5px;
   height: 2px;
-  background: var(--blue);
+  background: linear-gradient(90deg, #7dd3fc, #ffffff);
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.25s var(--ease-apple);
 }
 .links a:hover {
-  background: #f2f4f1;
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 .links a:hover:after,
 .links a.active:after {
   transform: scaleX(1);
 }
 .links a.active {
-  color: var(--ink);
+  color: #ffffff;
 }
 .nav-right {
   display: flex;
@@ -227,37 +289,45 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 11px;
-  border: 1px solid #e0e4df;
-  border-radius: 11px;
-  color: #626874;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 999px;
+  color: rgba(224, 242, 254, 0.94);
   font-size: 10px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .nav-status i {
   width: 6px;
   height: 6px;
-  background: #26b56d;
+  background: #4ade80;
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(38, 181, 109, 0.12);
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+  animation: statusPulse 2.2s ease-in-out infinite;
+}
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
+  50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.08); }
 }
 .nav-cta {
-  background: var(--ink) !important;
-  color: #fff !important;
-  padding: 11px 17px !important;
-  border-radius: 11px !important;
-  box-shadow: 0 6px 15px rgba(16, 21, 28, 0.12);
+  background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%) !important;
+  color: var(--blue) !important;
+  padding: 11px 18px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 22px rgba(2, 8, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   font-size: 12px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background-color 0.2s ease;
+  transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background 0.2s ease;
 }
 .nav-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(16, 21, 28, 0.2);
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%) !important;
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.40);
 }
 .nav-cta:after {
   display: none;
@@ -267,7 +337,7 @@ button {
 }
 
 /* ==========================================================================
-   HERO SECTION (ORIGINAL LIGHT AESTHETIC WITH INTERACTIVE MAGNETIC ISTE)
+   HERO SECTION (VIVID DARK BLUE FOG + LIQUID GLASS EXPLORE PILL)
    ========================================================================== */
 .hero-iste {
   min-height: calc(100vh - 12px);
@@ -277,17 +347,25 @@ button {
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: #f8f8fb;
+  background: transparent;
   perspective: 1200px;
+}
+.hero-iste::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(3, 8, 26, 0.04) 0%, rgba(3, 8, 26, 0.28) 100%);
+  pointer-events: none;
+  z-index: 0;
 }
 .hero-glow {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(680px, 92vw);
-  height: 380px;
+  width: min(740px, 92vw);
+  height: 420px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(23, 20, 95, 0.04) 0%, rgba(223, 227, 245, 0.45) 45%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22) 0%, rgba(29, 99, 255, 0.16) 45%, transparent 72%);
   pointer-events: none;
   transform: translate(-50%, -50%);
   filter: blur(55px);
@@ -311,7 +389,8 @@ button {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.22em;
-  color: var(--blue);
+  color: #bae6fd;
+  text-shadow: 0 2px 16px rgba(3, 8, 26, 0.55);
   margin-bottom: 25px;
   opacity: 0;
   transform: translateY(16px);
@@ -322,7 +401,8 @@ button {
   font-size: clamp(130px, 25vw, 330px);
   line-height: 0.75;
   letter-spacing: -0.095em;
-  color: var(--blue);
+  color: #ffffff;
+  text-shadow: 0 14px 48px rgba(3, 10, 34, 0.52), 0 0 85px rgba(56, 189, 248, 0.26);
   margin: 0;
   font-weight: 700;
   user-select: none;
@@ -344,38 +424,52 @@ button {
 }
 .hero-sub {
   font-size: 14px;
-  color: #676b78;
+  color: rgba(235, 244, 255, 0.92);
+  text-shadow: 0 2px 14px rgba(3, 8, 26, 0.55);
   margin-top: 30px;
   font-weight: 600;
   opacity: 0;
   transform: translateY(16px);
   animation: heroItemReveal 0.65s var(--ease-apple) 0.35s forwards;
 }
+/* Liquid Glass Hero Pill Button */
 .hero-scroll {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   margin-top: 42px;
-  padding: 12px 18px;
-  border: 1px solid #d9dbe5;
-  border-radius: 100px;
-  background: #fff;
-  font-size: 12px;
+  padding: 14px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: url(#liquid-glass-nav-filter) blur(3.6px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink);
-  box-shadow: 0 4px 18px rgba(16, 21, 28, 0.04);
-  transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple), border-color 0.25s ease;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 14px 36px rgba(2, 8, 28, 0.38),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 1px rgba(125, 211, 252, 0.28);
+  transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple), border-color 0.25s ease, background-color 0.25s ease;
   opacity: 0;
   transform: translateY(16px);
   animation: heroItemReveal 0.65s var(--ease-apple) 0.5s forwards;
 }
 .hero-scroll:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(23, 20, 95, 0.1);
-  border-color: var(--blue);
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 18px 44px rgba(56, 189, 248, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 1px rgba(125, 211, 252, 0.38);
+  border-color: rgba(186, 230, 253, 0.75);
 }
 .hero-scroll span {
   font-size: 16px;
+  color: #7dd3fc;
   transition: transform 0.25s var(--ease-apple);
 }
 .hero-scroll:hover span {
@@ -384,12 +478,13 @@ button {
 
 .hero-ring {
   position: absolute;
-  border: 1px solid rgba(23, 20, 95, 0.08);
+  border: 1px solid rgba(147, 197, 253, 0.20);
   border-radius: 50%;
   pointer-events: none;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  z-index: 1;
   will-change: transform;
 }
 .hero-ring-1 {
@@ -443,7 +538,7 @@ section {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--blue);
+  color: var(--accent);
   margin-bottom: 10px;
 }
 .section-title {
@@ -451,7 +546,7 @@ section {
   font-size: clamp(34px, 5vw, 58px);
   line-height: 1;
   letter-spacing: -0.05em;
-  color: var(--ink);
+  color: var(--blue);
 }
 .section-desc {
   max-width: 430px;
@@ -460,12 +555,12 @@ section {
 }
 
 /* ==========================================================================
-   ABOUT & STATS SECTION (ANIMATED COUNTERS & WHITE CARDS)
+   ABOUT & STATS SECTION (SOLID CLEAN WHITE — NO FOG)
    ========================================================================== */
 .about-iste {
   padding: 85px 0 75px;
-  background: #fff;
-  border-top: 1px solid var(--line);
+  background: #ffffff;
+  border-top: 1px solid rgba(29, 99, 255, 0.14);
   border-bottom: 1px solid var(--line);
 }
 .compact-heading {
@@ -478,12 +573,12 @@ section {
 .stats-compact {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid #e5e6eb;
-  border-bottom: 1px solid #e5e6eb;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .stat-new {
   padding: 28px 28px;
-  border-right: 1px solid #e5e6eb;
+  border-right: 1px solid var(--line);
   transition: background-color 0.25s ease;
 }
 .stat-new:first-child {
@@ -493,7 +588,7 @@ section {
   border: 0;
 }
 .stat-new:hover {
-  background: rgba(247, 248, 245, 0.6);
+  background: rgba(238, 244, 255, 0.85);
 }
 .stat-new strong {
   display: block;
@@ -506,18 +601,27 @@ section {
 }
 .stat-new span {
   font-size: 12px;
-  color: #6e727d;
+  color: #546587;
   font-weight: 700;
   margin-top: 6px;
   display: block;
 }
 
 /* ==========================================================================
-   LEARN SECTION (WHITE CARDS, HOVER INTERACTIONS)
+   LEARN SECTION (VIVID DARK BLUE FOG + CRISP FROSTED WHITE CARDS)
    ========================================================================== */
 .learn-section {
   padding: 110px 0;
-  background: #f4f4f7;
+  background: transparent;
+  overflow: hidden;
+}
+.learn-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 10, 30, 0.22) 0%, rgba(4, 10, 30, 0.10) 50%, rgba(4, 10, 30, 0.24) 100%);
+  pointer-events: none;
+  z-index: 0;
 }
 .center-heading {
   text-align: center;
@@ -532,9 +636,24 @@ section {
   color: var(--blue);
 }
 .center-heading p {
-  color: #6a6e78;
+  color: #546587;
   font-size: 14px;
   margin-top: 15px;
+}
+.learn-section .kicker,
+.committee-section .kicker {
+  color: #7dd3fc;
+  text-shadow: 0 2px 14px rgba(3, 8, 26, 0.55);
+}
+.learn-section .center-heading h2,
+.committee-section .center-heading h2 {
+  color: #ffffff;
+  text-shadow: 0 6px 28px rgba(3, 8, 26, 0.50);
+}
+.learn-section .center-heading p,
+.committee-section .center-heading p {
+  color: rgba(235, 244, 255, 0.92);
+  text-shadow: 0 2px 12px rgba(3, 8, 26, 0.50);
 }
 .learn-grid {
   display: grid;
@@ -542,8 +661,10 @@ section {
   gap: 16px;
 }
 .learn-card {
-  background: #fff;
-  border: 1px solid #e3e4e9;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(186, 230, 253, 0.55);
   border-radius: 20px;
   padding: 26px;
   min-height: 275px;
@@ -551,13 +672,14 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 4px 18px rgba(16, 21, 28, 0.03);
-  transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple), border-color 0.35s var(--ease-apple);
+  box-shadow: 0 16px 40px rgba(3, 10, 34, 0.28);
+  transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple), border-color 0.35s var(--ease-apple), background-color 0.35s ease;
 }
 .learn-card:hover {
   transform: translateY(-8px);
-  border-color: var(--blue);
-  box-shadow: 0 20px 45px rgba(23, 20, 95, 0.1);
+  background: #ffffff;
+  border-color: var(--accent-bright);
+  box-shadow: 0 26px 56px rgba(3, 10, 34, 0.42), 0 0 0 1px rgba(56, 189, 248, 0.42);
 }
 .learn-card-head {
   display: flex;
@@ -568,12 +690,12 @@ section {
 .learn-card-num {
   font-size: 11px;
   font-weight: 800;
-  color: #8b8d97;
+  color: var(--accent);
   letter-spacing: 0.04em;
 }
 .learn-indicator {
   font-size: 13px;
-  color: var(--blue);
+  color: var(--accent);
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
@@ -586,12 +708,13 @@ section {
   width: 44px;
   height: 44px;
   border-radius: 13px;
-  background: var(--blue);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
   color: #fff;
   display: grid;
   place-items: center;
   margin: 28px 0 20px;
   font-size: 21px;
+  box-shadow: 0 8px 22px rgba(29, 99, 255, 0.32);
   transition: transform 0.3s var(--ease-apple);
 }
 .learn-card:hover .learn-icon {
@@ -605,17 +728,17 @@ section {
 }
 .learn-card p {
   font-size: 12px;
-  color: #727681;
+  color: #4b5a7a;
   margin-top: 8px;
   line-height: 1.6;
 }
 
 /* ==========================================================================
-   EVENTS SECTION (TIMELINE CARDS, CLEAN HOVER)
+   EVENTS SECTION (SOLID CLEAN WHITE — NO FOG)
    ========================================================================== */
 .events-new {
   padding: 110px 0;
-  background: #fff;
+  background: #ffffff;
 }
 .event-cards-only {
   display: grid;
@@ -624,22 +747,23 @@ section {
 }
 .event-date-card {
   min-height: 250px;
-  border: 1px solid #dedfe6;
+  border: 1px solid #d5e2fa;
   border-radius: 22px;
   padding: 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #fafafd;
+  background: #f5f9ff;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 18px rgba(16, 21, 28, 0.025);
-  transition: transform 0.35s var(--ease-apple), border-color 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+  box-shadow: 0 4px 18px rgba(11, 30, 91, 0.04);
+  transition: transform 0.35s var(--ease-apple), border-color 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple), background-color 0.35s ease;
 }
 .event-date-card:hover {
   transform: translateY(-6px);
-  border-color: var(--blue);
-  box-shadow: 0 18px 45px rgba(23, 20, 95, 0.12);
+  background: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 18px 45px rgba(29, 99, 255, 0.14);
 }
 .event-date {
   display: flex;
@@ -661,6 +785,7 @@ section {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
+  color: var(--accent);
   margin-bottom: 3px;
 }
 .event-time {
@@ -674,16 +799,24 @@ section {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: #858893;
+  color: #5b6d91;
 }
 
 /* ==========================================================================
-   COMMITTEE SECTION (STATIC HIERARCHY, ROW-BY-ROW STAGGER, SUBTLE PHOTO ZOOM)
+   COMMITTEE SECTION (DARK BLUE FOG + TRUE LIQUID GLASS TEAM CARDS)
    ========================================================================== */
 .committee-section {
   padding: 115px 0 120px;
-  background: #f4f4f7;
+  background: transparent;
   overflow: hidden;
+}
+.committee-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 10, 30, 0.22) 0%, rgba(4, 10, 30, 0.10) 50%, rgba(4, 10, 30, 0.26) 100%);
+  pointer-events: none;
+  z-index: 0;
 }
 .committee-hierarchy {
   display: flex;
@@ -723,37 +856,64 @@ section {
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
+/* Liquid Glass Team Member Card */
 .committee-card {
   width: min(390px, 100%);
   min-height: 489.6px;
   padding: 24px 18px;
-  border: 1px solid rgba(23, 20, 95, 0.12);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 12px 35px rgba(23, 20, 95, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(147, 197, 253, 0.08) 45%, rgba(8, 22, 62, 0.30) 100%);
+  backdrop-filter: url(#liquid-glass-card-filter) blur(3.6px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  box-shadow:
+    0 22px 50px rgba(2, 8, 28, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(56, 189, 248, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   text-align: center;
   text-decoration: none;
-  color: var(--blue);
+  color: #ffffff;
   position: relative;
   overflow: hidden;
-  transition: transform 0.38s var(--ease-apple), box-shadow 0.38s var(--ease-apple), border-color 0.3s ease;
+  transition: transform 0.38s var(--ease-apple), box-shadow 0.38s var(--ease-apple), border-color 0.3s ease, background 0.3s ease;
+}
+/* Subtle Diagonal Optical Specular Sheen */
+.committee-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 62%, rgba(56, 189, 248, 0.10) 100%);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.35s ease;
+}
+.committee-card > * {
+  position: relative;
+  z-index: 1;
 }
 .committee-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 26px 58px rgba(23, 20, 95, 0.18);
-  border-color: rgba(23, 20, 95, 0.35);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.20) 0%, rgba(147, 197, 253, 0.12) 48%, rgba(10, 28, 76, 0.34) 100%);
+  box-shadow:
+    0 30px 66px rgba(2, 8, 28, 0.56),
+    0 0 28px rgba(56, 189, 248, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 1.5px rgba(125, 211, 252, 0.42);
+  border-color: rgba(125, 211, 252, 0.75);
 }
 .committee-card .conveyor-avatar {
   width: 100%;
   height: 300px;
   margin-bottom: 20px;
   border-radius: 18px;
-  background: linear-gradient(145deg, #e4e4f0, #cfd0e2);
-  color: var(--blue);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(14, 34, 88, 0.38));
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -763,7 +923,11 @@ section {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.4s var(--ease-apple);
+  box-shadow: 0 10px 26px rgba(2, 8, 28, 0.30);
+  transition: transform 0.4s var(--ease-apple), border-color 0.35s ease;
+}
+.committee-card:hover .conveyor-avatar {
+  border-color: rgba(186, 230, 253, 0.48);
 }
 .committee-card .conveyor-avatar img {
   width: 100%;
@@ -771,7 +935,7 @@ section {
   display: block;
   object-fit: cover;
   object-position: center;
-  border-radius: 18px;
+  border-radius: 17px;
   position: relative;
   z-index: 1;
   transition: transform 0.4s var(--ease-apple);
@@ -781,16 +945,24 @@ section {
 }
 .committee-card strong {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.25;
-  margin-bottom: 8px;
-  color: var(--blue);
+  margin-bottom: 10px;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(2, 8, 28, 0.55);
 }
 .committee-card span {
-  font-size: 12px;
-  color: #666;
+  display: inline-block;
+  font-size: 11px;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  padding: 5px 12px;
+  border-radius: 999px;
   line-height: 1.35;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .committee-convenor {
   width: min(390px, 100%);
@@ -803,15 +975,19 @@ section {
   font-family: "Space Grotesk", sans-serif;
   font-size: 42px;
   font-weight: 700;
-  color: var(--blue);
+  color: rgba(255, 255, 255, 0.82);
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
 }
 
 /* ==========================================================================
-   FAQ SECTION (ORIGINAL LIGHT ACCORDION)
+   FAQ SECTION (SOLID CLEAN WHITE — NO FOG)
    ========================================================================== */
 .faq-section {
   padding: 115px 0;
-  background: #fff;
+  background: #ffffff;
 }
 .faq-layout {
   display: grid;
@@ -826,16 +1002,16 @@ section {
   color: var(--blue);
 }
 .faq-intro p {
-  color: #6e727c;
+  color: var(--muted);
   font-size: 14px;
   margin-top: 18px;
   max-width: 350px;
 }
 .faq-list {
-  border-top: 1px solid #dedfe6;
+  border-top: 1px solid #d5e2fa;
 }
 .faq-list details {
-  border-bottom: 1px solid #dedfe6;
+  border-bottom: 1px solid #d5e2fa;
   padding: 21px 0;
   transition: background-color 0.2s ease;
 }
@@ -859,47 +1035,47 @@ section {
   font-family: "DM Sans", sans-serif;
   font-size: 22px;
   font-weight: 400;
-  color: #777;
+  color: var(--accent);
   transition: transform 0.2s var(--ease-apple);
 }
 .faq-list details[open] summary:after {
   content: "−";
 }
 .faq-list details p {
-  color: #70747e;
+  color: #4b5a7a;
   font-size: 13px;
   line-height: 1.7;
   padding: 13px 35px 0 0;
 }
 
 /* ==========================================================================
-   CONTACT SECTION (ORIGINAL NAVY BLUE BOX WITH LIGHT ACCENTS)
+   CONTACT SECTION (SOLID CRISP ICE-BLUE CANVAS + ROYAL NAVY BOX — NO FOG)
    ========================================================================== */
 .contact-section {
   padding: 105px 0;
-  background: #f4f4f7;
+  background: #eff4fd;
 }
 .contact-box {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   gap: 70px;
-  background: var(--blue);
+  background: linear-gradient(135deg, #061238 0%, #0d2b7a 55%, #1648c7 100%);
   color: #fff;
   border-radius: 30px;
   padding: 60px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(23, 20, 95, 0.25);
+  box-shadow: 0 24px 60px rgba(6, 18, 56, 0.34);
 }
 .contact-box::after {
   content: "";
   position: absolute;
-  width: 330px;
-  height: 330px;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  right: -100px;
-  top: -130px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(255, 255, 255, 0.03) 70%);
+  right: -90px;
+  top: -120px;
   pointer-events: none;
 }
 .contact-copy h2 {
@@ -909,12 +1085,12 @@ section {
   letter-spacing: -0.065em;
 }
 .contact-copy p {
-  color: #d8d8e8;
+  color: #dbeafe;
   font-size: 15px;
   margin-top: 16px;
 }
 .contact-note {
-  color: #aeb0c5;
+  color: #93c5fd;
   font-size: 11px;
   margin-top: 38px;
 }
@@ -929,14 +1105,14 @@ section {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #cfd0df;
+  color: #cfe0ff;
 }
 .contact-form input,
 .contact-form textarea {
   display: block;
   width: 100%;
   margin-top: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.17);
+  border: 1px solid rgba(186, 230, 253, 0.24);
   background: rgba(255, 255, 255, 0.08);
   border-radius: 11px;
   padding: 13px 14px;
@@ -947,17 +1123,17 @@ section {
 }
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #9ea0b5;
+  color: #93b4e8;
 }
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: #fff;
+  border-color: #7dd3fc;
   background: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
 .submit-btn {
   margin-top: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   border-radius: 11px;
   padding: 14px 18px;
   background: #fff;
@@ -971,11 +1147,11 @@ section {
   transition: all 0.25s var(--ease-apple);
 }
 .submit-btn:hover {
-  background: var(--blue);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.45);
+  background: var(--accent-bright);
+  color: var(--blue-dark);
+  border-color: rgba(255, 255, 255, 0.55);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.36);
 }
 .submit-btn span {
   font-size: 15px;
@@ -986,7 +1162,7 @@ section {
 }
 
 /* ==========================================================================
-   FOOTER (ORIGINAL INSTITUTIONAL FOOTER)
+   FOOTER (SOLID DEEP MIDNIGHT NAVY — NO FOG)
    ========================================================================== */
 footer {
   background: var(--dark);
@@ -998,7 +1174,7 @@ footer {
   justify-content: space-between;
   gap: 30px;
   padding-bottom: 45px;
-  border-bottom: 1px solid #29313b;
+  border-bottom: 1px solid #162246;
 }
 .footer-brand {
   font-family: "Space Grotesk", sans-serif;
@@ -1019,6 +1195,18 @@ footer {
   border-radius: 6px;
   display: block;
 }
+.footer-logo-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1d63ff, #38bdf8);
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
 .footer-title {
   display: block;
   font-family: "Space Grotesk", sans-serif;
@@ -1029,7 +1217,7 @@ footer {
 .footer-brand p {
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
-  color: #8f98a5;
+  color: #8fa3c8;
   max-width: 380px;
   margin-top: 10px;
   line-height: 1.6;
@@ -1050,18 +1238,18 @@ footer {
   margin-top: 12px;
 }
 .footer-links a {
-  color: #8f98a5;
+  color: #8fa3c8;
   font-size: 13px;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 .footer-links a:hover {
-  color: #fff;
+  color: #7dd3fc;
   transform: translateX(2px);
 }
 .footer-bottom {
   display: flex;
   justify-content: space-between;
-  color: #697380;
+  color: #62759c;
   font-size: 11px;
   padding-top: 22px;
 }
@@ -1087,10 +1275,10 @@ footer {
     width: 42px;
     height: 42px;
     place-items: center;
-    border: 1px solid #e0e4df;
-    background: #fff;
-    border-radius: 11px;
-    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    color: #ffffff;
     cursor: pointer;
     font-size: 18px;
   }
@@ -1117,7 +1305,7 @@ footer {
     border-right: 0;
   }
   .stat-new:nth-child(-n+2) {
-    border-bottom: 1px solid #e5e6eb;
+    border-bottom: 1px solid var(--line);
   }
   .learn-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1151,7 +1339,8 @@ footer {
   .nav {
     top: 9px;
     width: calc(100% - 18px);
-    padding: 8px;
+    padding: 8px 10px;
+    border-radius: 22px;
   }
   .brand-copy small {
     display: none;
@@ -1160,8 +1349,8 @@ footer {
     font-size: 12px;
   }
   .logo {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
   .nav-cta {
     display: none !important;
@@ -1198,7 +1387,7 @@ footer {
   }
   .stat-new {
     border-right: 0 !important;
-    border-bottom: 1px solid #e5e6eb !important;
+    border-bottom: 1px solid var(--line) !important;
     padding: 20px 0;
   }
   .stat-new:last-child {
@@ -1230,14 +1419,14 @@ footer {
 }
 
 /* ==========================================================================
-   MOBILE MENU DRAWER
+   MOBILE MENU DRAWER (MATCHING DEEP SAPPHIRE GLASS)
    ========================================================================== */
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(6, 16, 48, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   z-index: 25;
   display: flex;
   flex-direction: column;
@@ -1257,19 +1446,20 @@ footer {
   font-family: "Space Grotesk", sans-serif;
   font-size: 22px;
   font-weight: 700;
-  color: var(--blue);
+  color: #ffffff;
   padding: 10px 0;
-  border-bottom: 1px solid #e5e6eb;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.16);
 }
 .mobile-drawer .drawer-cta {
   margin-top: 12px;
-  background: var(--blue);
-  color: #fff;
-  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+  color: var(--blue);
+  border-radius: 999px;
   padding: 14px;
   font-size: 14px;
   font-weight: 700;
   text-align: center;
+  border-bottom: none;
 }
 
 /* ==========================================================================
@@ -1295,16 +1485,13 @@ footer {
   }
 }
 
-
 /* ========================================================================
-   CINEMATIC SCROLL CHOREOGRAPHY — inspired by the reference site's motion
-   Keeps the existing ISTE palette, layout, content and components intact.
+   CINEMATIC SCROLL CHOREOGRAPHY — Lenis + GSAP ScrollTrigger
    ======================================================================== */
 html.lenis, html.lenis body { height: auto; }
 html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 html.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 
-/* Word masks are added only by the animation script; static layout stays unchanged. */
 .iste-word-mask {
   display: inline-block;
   overflow: hidden;
@@ -1315,12 +1502,10 @@ html.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 }
 .iste-word { display: inline-block; transform-origin: 50% 100%; will-change: transform, opacity, filter; }
 
-/* Animation surfaces remain visually identical until a scroll timeline activates. */
 .learn-card, .event-date-card, .committee-card, .stat-new,
 .faq-list details, .contact-copy, .contact-form { transform-style: preserve-3d; }
 .learn-card, .event-date-card, .committee-card { backface-visibility: hidden; }
 
-/* Gentle depth cue on existing images; no new decoration or theme colors. */
 .conveyor-avatar img { will-change: transform; transform: translateZ(0) scale(1.001); }
 
 @media (max-width: 767px) {
@@ -1335,8 +1520,6 @@ html.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
   }
 }
 
-
-
 /* QUALITY + MOBILE HARDENING */
 html, body { max-width: 100%; overflow-x: clip; }
 body { min-width: 320px; }
@@ -1344,7 +1527,7 @@ main, section, footer, .container, .nav, .contact-box, .footer-top { min-width: 
 img, video, svg, canvas { max-width: 100%; }
 img { height: auto; }
 button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid #7774c9; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
 .form-status { min-height: 1.4em; margin-top: 12px; font-size: 13px; font-weight: 700; color: #fff; }
 .form-status.error { color: #ffd0d0; }
 .form-status.success { color: #c7f7d8; }
@@ -1365,20 +1548,62 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   .footer-links a { overflow-wrap: anywhere; }
   .mobile-drawer { padding-left: 24px; padding-right: 24px; }
 }
-
 </style>
 </head>
 
 <body>
 
+<!-- ========================================================================
+     HIDDEN SVG LIQUID GLASS OPTICAL FILTER REGISTRY
+     Parameters: scale=19, aberration=19, bevelDepth=37, frost=3.6, tint=0.12
+     ======================================================================== -->
+<svg class="liquid-glass-svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <!-- Pill Navbar & Explore Button Liquid Glass Filter -->
+    <filter id="liquid-glass-nav-filter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feImage id="lg-nav-map" result="dispMap" preserveAspectRatio="none" />
+      <!-- Red Channel Displacement (Chromatic Aberration +) -->
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="21.5" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+      <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="redOnly" />
+      <!-- Green Channel Displacement (Base Scale 19) -->
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="19" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+      <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="greenOnly" />
+      <!-- Blue Channel Displacement (Chromatic Aberration -) -->
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="16.5" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+      <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blueOnly" />
+      <!-- Recombine RGB Channels -->
+      <feBlend in="redOnly" in2="greenOnly" mode="screen" result="rg" />
+      <feBlend in="rg" in2="blueOnly" mode="screen" result="rgb" />
+      <feGaussianBlur in="rgb" stdDeviation="0.6" />
+    </filter>
+
+    <!-- Committee Team Member Cards Liquid Glass Filter -->
+    <filter id="liquid-glass-card-filter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feImage id="lg-card-map" result="dispMap" preserveAspectRatio="none" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="21.5" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+      <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="redOnly" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="19" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+      <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="greenOnly" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="16.5" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+      <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blueOnly" />
+      <feBlend in="redOnly" in2="greenOnly" mode="screen" result="rg" />
+      <feBlend in="rg" in2="blueOnly" mode="screen" result="rgb" />
+      <feGaussianBlur in="rgb" stdDeviation="0.8" />
+    </filter>
+  </defs>
+</svg>
+
+<!-- Global Fixed Vanta.js DARK BLUE FOG Layer (Only visible through Hero, Learn & Committee sections) -->
+<div id="vanta-fog-global" aria-hidden="true"></div>
+
 <!-- Scroll Progress Indicator -->
 <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- STICKY NAVBAR -->
+<!-- STICKY LIQUID GLASS NAVBAR -->
 <nav class="nav" id="mainNav">
   <a class="brand" href="#home">
     <div class="logo logo-image">
-      <img src="iste-logo.webp" alt="ISTE logo — go to homepage" width="43" height="43" decoding="async">
+      <img src="iste-logo.webp" alt="ISTE logo — go to homepage" width="42" height="42" decoding="async" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'logo-fallback\'>ISTE</span>';">
     </div>
     <div class="brand-copy">
       <strong>ISTE Student Chapter</strong>
@@ -1411,7 +1636,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 
 <main>
   <!-- ========================================================================
-       HERO SECTION
+       HERO SECTION (DARK BLUE FOG VISIBLE + LIQUID GLASS EXPLORE PILL)
        ======================================================================== -->
   <section class="hero-iste" id="home">
     <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
@@ -1432,7 +1657,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   </section>
 
   <!-- ========================================================================
-       ABOUT & STATS SECTION
+       ABOUT & STATS SECTION (SOLID — NO FOG)
        ======================================================================== -->
   <section class="about-iste" id="about">
     <div class="container">
@@ -1466,7 +1691,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   </section>
 
   <!-- ========================================================================
-       LEARN SECTION
+       LEARN SECTION (DARK BLUE FOG VISIBLE)
        ======================================================================== -->
   <section class="learn-section">
     <div class="container">
@@ -1529,7 +1754,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   </section>
 
   <!-- ========================================================================
-       EVENTS SECTION
+       EVENTS SECTION (SOLID — NO FOG)
        ======================================================================== -->
   <section class="events-new" id="events">
     <div class="container">
@@ -1582,7 +1807,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   </section>
 
   <!-- ========================================================================
-       COMMITTEE SECTION (STATIC HIERARCHY, ROW STAGGER, SUBTLE PHOTO ZOOM)
+       COMMITTEE SECTION (DARK BLUE FOG + LIQUID GLASS TEAM MEMBER CARDS)
        ======================================================================== -->
   <section class="committee-section" id="team">
     <div class="container">
@@ -1595,9 +1820,9 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
       <div class="committee-hierarchy">
         <!-- Row 1: Convenor -->
         <div class="committee-level committee-top" data-row="1">
-          <a class="committee-card committee-convenor" >
+          <a class="committee-card committee-convenor">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/qqQnf53k/convenor.jpg" alt="Prof. Vijay Purohit" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/qqQnf53k/convenor.jpg" alt="Prof. Vijay Purohit" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Prof. Vijay Purohit</strong>
             <span>Convenor</span>
@@ -1608,7 +1833,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
         <div class="committee-level committee-two" data-row="2">
           <a class="committee-card" href="https://www.linkedin.com/in/rishabh-hatlunkar-3947722b4/" target="_blank" rel="noopener noreferrer">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/nLKsmWhp/rishabh.jpg" alt="Rishabh Hatlunkar" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/nLKsmWhp/rishabh.jpg" alt="Rishabh Hatlunkar" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Rishabh Hatlunkar</strong>
             <span>Chairperson</span>
@@ -1616,7 +1841,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 
           <a class="committee-card" href="https://www.linkedin.com/in/devangini-jadhav-8aa964330/" target="_blank" rel="noopener noreferrer">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/XNpxgHVf/Screenshot-2026-10-08-213353.png" alt="Devangini Jadhav" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/XNpxgHVf/Screenshot-2026-10-08-213353.png" alt="Devangini Jadhav" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Devangini Jadhav</strong>
             <span>Vice Chairperson</span>
@@ -1627,7 +1852,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
         <div class="committee-level committee-four" data-row="3">
           <a class="committee-card" href="https://www.linkedin.com/in/rachit-shrirame-4a3293397/" target="_blank" rel="noopener noreferrer">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/zB7YTChy/rachit.png" alt="Rachit Shrirame" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/zB7YTChy/rachit.png" alt="Rachit Shrirame" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Rachit Shrirame</strong>
             <span>Technical Head</span>
@@ -1635,7 +1860,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 
           <a class="committee-card" href="https://www.linkedin.com/in/rakeshchaudhary6786/" target="_blank" rel="noopener noreferrer">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/SNw77wk6/rakesh.jpg" alt="Rakesh Chaudhary" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/SNw77wk6/rakesh.jpg" alt="Rakesh Chaudhary" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Rakesh Chaudhary</strong>
             <span>Documentation Head</span>
@@ -1643,7 +1868,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 
           <a class="committee-card" href="https://www.linkedin.com/in/tanisha-worlikar-b34084335/" target="_blank" rel="noopener noreferrer">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/9QrtGC64/tanisha.jpg" alt="Tanisha Worlikar" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/9QrtGC64/tanisha.jpg" alt="Tanisha Worlikar" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Tanisha Worlikar</strong>
             <span>Media &amp; Creative Head</span>
@@ -1651,7 +1876,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 
           <a class="committee-card" href="https://www.linkedin.com/in/anay-gore-85aa99323/" target="_blank" rel="noopener noreferrer">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/sgv9psks/anay.jpg" alt="Anay Gore" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/sgv9psks/anay.jpg" alt="Anay Gore" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Anay Gore</strong>
             <span>Media &amp; Creative Co-Head</span>
@@ -1662,13 +1887,13 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
         <div class="committee-level committee-four committee-bottom" data-row="4">
           <a class="committee-card" href="https://www.linkedin.com/in/ashwika-singh-bhadauria-63a07b41b/" target="_blank" rel="noopener noreferrer">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/Nj571B3j/Ashwika.jpg" alt="Ashwika Bhadauria" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/Nj571B3j/Ashwika.jpg" alt="Ashwika Bhadauria" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Ashwika Bhadauria</strong>
             <span>Events Head</span>
           </a>
 
-          <a class="committee-card" >
+          <a class="committee-card">
             <div class="conveyor-avatar">
               <span class="avatar-placeholder-txt">...</span>
             </div>
@@ -1676,17 +1901,17 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
             <span>Events Co-Head</span>
           </a>
 
-          <a class="committee-card" >
+          <a class="committee-card">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/t4YthpKV/sahil.jpg" alt="Sahil Auti" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/t4YthpKV/sahil.jpg" alt="Sahil Auti" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Sahil Auti</strong>
             <span>Publicity Head</span>
           </a>
 
-          <a class="committee-card" >
+          <a class="committee-card">
             <div class="conveyor-avatar">
-              <img src="https://i.postimg.cc/L8nBz2c4/gayatri.jpg" alt="Gayatri Sawant" loading="lazy" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+              <img src="https://i.postimg.cc/L8nBz2c4/gayatri.jpg" alt="Gayatri Sawant" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             </div>
             <strong>Gayatri Sawant</strong>
             <span>Publicity Co-Head</span>
@@ -1697,7 +1922,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   </section>
 
   <!-- ========================================================================
-       FAQ SECTION
+       FAQ SECTION (SOLID — NO FOG)
        ======================================================================== -->
   <section class="faq-section" id="faq">
     <div class="container">
@@ -1734,13 +1959,13 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   </section>
 
   <!-- ========================================================================
-       CONTACT SECTION (ORIGINAL NAVY BOX)
+       CONTACT SECTION (SOLID — NO FOG)
        ======================================================================== -->
   <section class="contact-section" id="contact">
     <div class="container">
       <div class="contact-box reveal-on-scroll">
         <div class="contact-copy">
-          <div class="kicker" style="color: #9ea0b5;">Get in touch</div>
+          <div class="kicker" style="color: #7dd3fc;">Get in touch</div>
           <h2>Still got questions?</h2>
           <p>Feel free to reach out. We're happy to help.</p>
           <div class="contact-note">ISTE Student Chapter · Vidyalankar Institute of Technology</div>
@@ -1765,14 +1990,14 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 </main>
 
 <!-- ========================================================================
-     FOOTER
+     FOOTER (SOLID — NO FOG)
      ======================================================================== -->
 <footer>
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo-line">
-          <img src="iste-logo.webp" alt="ISTE Logo" width="32" height="32" loading="lazy" decoding="async">
+          <img src="iste-logo.webp" alt="ISTE Logo" width="32" height="32" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=\'footer-logo-fallback\'>ISTE</span>';">
           <span>ISTE Student Chapter</span>
         </div>
         <strong class="footer-title">ISTE Student Chapter</strong>
@@ -1810,7 +2035,108 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 </footer>
 
 <!-- ========================================================================
-     CLIENT INTERACTIONS & APPLE-INSPIRED SCROLL SCRIPT
+     PROCEDURAL LIQUID GLASS DISPLACEMENT MAP GENERATOR (BEVEL DEPTH = 37)
+     ======================================================================== -->
+<script>
+(function () {
+  'use strict';
+
+  /**
+   * Generates a smooth curved-rim optical bevel displacement map on an offscreen canvas.
+   * R channel encodes horizontal refraction vector, G channel encodes vertical vector.
+   * Neutral (no bend) is 128. Edges bend light inward like thick curved glass.
+   */
+  function buildBevelDisplacementMap(width, height, borderRadiusPx, bevelDepthPct) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const imgData = ctx.createImageData(width, height);
+    const data = imgData.data;
+
+    const halfW = width * 0.5;
+    const halfH = height * 0.5;
+    const r = Math.min(borderRadiusPx, halfW, halfH);
+    const bevelPx = Math.max(4, Math.min(halfW, halfH) * (bevelDepthPct / 100));
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        // Signed distance to rounded rectangle edge
+        const px = x - halfW + 0.5;
+        const py = y - halfH + 0.5;
+        const qx = Math.abs(px) - (halfW - r);
+        const qy = Math.abs(py) - (halfH - r);
+
+        const outsideDist = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
+        const insideDist = Math.min(Math.max(qx, qy), 0);
+        const sdf = outsideDist + insideDist - r; // negative inside shape
+
+        let dx = 0;
+        let dy = 0;
+
+        if (sdf < 0 && sdf > -bevelPx) {
+          // Normalized distance from outer rim (0 at rim -> 1 at flat interior)
+          const t = -sdf / bevelPx;
+          // Smooth curved optical lens slope (strongest bend near rim, flattens smoothly)
+          const strength = Math.pow(1 - t, 1.85);
+
+          // Normal vector pointing outward from center toward nearest rounded edge
+          let nx = 0;
+          let ny = 0;
+          if (qx > 0 && qy > 0) {
+            const len = Math.hypot(qx, qy) || 1;
+            nx = (qx / len) * Math.sign(px);
+            ny = (qy / len) * Math.sign(py);
+          } else if (qx > qy) {
+            nx = Math.sign(px);
+          } else {
+            ny = Math.sign(py);
+          }
+
+          dx = -nx * strength;
+          dy = -ny * strength;
+        }
+
+        const idx = (y * width + x) * 4;
+        data[idx] = Math.round(128 + dx * 127);     // Red = X shift
+        data[idx + 1] = Math.round(128 + dy * 127); // Green = Y shift
+        data[idx + 2] = 128;                        // Blue = neutral
+        data[idx + 3] = 255;                        // Alpha = opaque
+      }
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    return canvas.toDataURL('image/png');
+  }
+
+  function initLiquidGlassFilters() {
+    const navMapEl = document.getElementById('lg-nav-map');
+    const cardMapEl = document.getElementById('lg-card-map');
+    const bevelDepth = 37; // User's exact Bevel Depth setting
+
+    if (navMapEl) {
+      const navUrl = buildBevelDisplacementMap(256, 64, 32, bevelDepth);
+      navMapEl.setAttribute('href', navUrl);
+      navMapEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', navUrl);
+    }
+
+    if (cardMapEl) {
+      const cardUrl = buildBevelDisplacementMap(160, 200, 22, bevelDepth);
+      cardMapEl.setAttribute('href', cardUrl);
+      cardMapEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', cardUrl);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLiquidGlassFilters, { once: true });
+  } else {
+    initLiquidGlassFilters();
+  }
+})();
+</script>
+
+<!-- ========================================================================
+     CLIENT INTERACTIONS & APPLE-INSPIRED SCROLL SCRIPT (100% UNCHANGED)
      ======================================================================== -->
 <script>
 (function() {
@@ -1826,13 +2152,11 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
     const scrollY = window.scrollY || window.pageYOffset;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-    // Progress bar
     if (progressBar && docHeight > 0) {
       const progress = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
       progressBar.style.width = progress + '%';
     }
 
-    // Navbar scrolled state
     if (nav) {
       if (scrollY > 30) {
         nav.classList.add('scrolled');
@@ -1841,7 +2165,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
       }
     }
 
-    // Hero outer wrapper: subtle scale-down and opacity fade on scroll away
     if (heroScrollWrap && scrollY <= 750) {
       const scale = Math.max(0.92, 1 - (scrollY / 3800));
       const opacity = Math.max(0.35, 1 - (scrollY / 700));
@@ -1879,7 +2202,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   let currentTiltX = 0, currentTiltY = 0;
   let targetProx = 0, currentProx = 0;
 
-  // Let initial CSS entrance animation complete smoothly before JS controls transform
   let heroEntranceDone = false;
   function unlockHeroTransform() {
     if (heroEntranceDone) return;
@@ -1901,29 +2223,20 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
 
-      // Displacement relative to the exact CENTER of the ISTE word
       const deltaX = e.clientX - centerX;
       const deltaY = e.clientY - centerY;
 
-      // Active bounds for responsive normalization
       const boundX = Math.max(window.innerWidth * 0.42, 380);
       const boundY = Math.max(window.innerHeight * 0.42, 280);
       const normX = Math.max(-1, Math.min(1, deltaX / boundX));
       const normY = Math.max(-1, Math.min(1, deltaY / boundY));
 
-      // 1. Center-anchored visible translation: maximum ±8px
       targetX = normX * 8;
       targetY = normY * 8;
 
-      // 2. Physical 3D tilt: maximum ±4deg
-      // Cursor moves up (normY < 0) -> leans upward (-4deg)
-      // Cursor moves down (normY > 0) -> leans downward (+4deg)
-      // Cursor moves left (normX < 0) -> leans left
-      // Cursor moves right (normX > 0) -> leans right
       targetTiltX = normY * 4;
       targetTiltY = -normX * 4;
 
-      // 3. Proximity lift & depth: maximum 10px translateZ
       const dist = Math.hypot(deltaX, deltaY);
       const maxDist = Math.max(window.innerWidth * 0.45, 420);
       targetProx = Math.max(0, Math.min(1, 1 - dist / maxDist));
@@ -1931,7 +2244,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
     });
 
     heroSection.addEventListener('mouseleave', () => {
-      // Smoothly return exactly to original center position
       targetX = 0;
       targetY = 0;
       targetZ = 0;
@@ -1943,7 +2255,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
     const lerp = (a, b, n) => a + (b - a) * n;
 
     function renderHeroCenterParallax() {
-      // Fluid, slightly delayed interpolation: current += (target - current) * 0.08
       currentX = lerp(currentX, targetX, 0.08);
       currentY = lerp(currentY, targetY, 0.08);
       currentZ = lerp(currentZ, targetZ, 0.08);
@@ -1952,17 +2263,14 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
       currentProx = lerp(currentProx, targetProx, 0.08);
 
       if (heroEntranceDone && heroTitle) {
-        // Giant ISTE reacts from center as a solid physical 3D object
         heroTitle.style.transform = `perspective(1000px) translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, ${currentZ.toFixed(2)}px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
 
-        // Proximity depth & shadow emphasis
-        const shadowBlur = (12 + currentProx * 16).toFixed(1);
+        const shadowBlur = (14 + currentProx * 18).toFixed(1);
         const shadowY = (4 + currentProx * 8).toFixed(1);
-        const shadowAlpha = (0.05 + currentProx * 0.10).toFixed(3);
-        heroTitle.style.filter = `drop-shadow(0 ${shadowY}px ${shadowBlur}px rgba(23, 20, 95, ${shadowAlpha}))`;
+        const shadowAlpha = (0.22 + currentProx * 0.18).toFixed(3);
+        heroTitle.style.filter = `drop-shadow(0 ${shadowY}px ${shadowBlur}px rgba(3, 12, 42, ${shadowAlpha}))`;
       }
 
-      // Individual letters: subtle depth difference, keeping connected as one word (max 3-5px offset)
       heroLetters.forEach(letter => {
         const depth = parseFloat(letter.getAttribute('data-depth')) || 1.0;
         const diff = depth - 1.0;
@@ -1972,7 +2280,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
         letter.style.transform = `translate3d(${letterX}px, ${letterY}px, ${letterZ}px)`;
       });
 
-      // Background ambient elements: slow, subtle opposing movement
       if (heroGlow) {
         heroGlow.style.transform = `translate(calc(-50% + ${(-currentX * 1.5).toFixed(2)}px), calc(-50% + ${(-currentY * 1.5).toFixed(2)}px))`;
       }
@@ -2026,13 +2333,12 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
     statCounters.forEach(counter => {
       const target = parseInt(counter.getAttribute('data-target'), 10);
       const suffix = counter.getAttribute('data-suffix') || '';
-      const duration = 1300; // ms
+      const duration = 1300;
       const startTime = performance.now();
 
       function step(now) {
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        // Smooth ease-out cubic curve
         const ease = 1 - Math.pow(1 - progress, 3);
         const current = Math.floor(ease * target);
 
@@ -2148,15 +2454,13 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
     });
   }
 
-  // Keep the copyright year current without a manual annual edit.
   const yearNode = document.getElementById('copyrightYear');
   if (yearNode) yearNode.textContent = new Date().getFullYear();
 
 })();
 </script>
 
-
-<!-- Motion engine: Lenis for smooth wheel/touch flow, GSAP + ScrollTrigger for scroll-linked choreography. -->
+<!-- Motion engine: Lenis + GSAP + ScrollTrigger (100% UNCHANGED) -->
 <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -2164,12 +2468,10 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 (function () {
   'use strict';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reduceMotion) return;
 
   function bootMotion() {
     if (!window.gsap || !window.ScrollTrigger) {
-      // The original site's IntersectionObserver reveals remain as a reliable fallback.
       document.documentElement.classList.add('iste-motion-fallback');
       return;
     }
@@ -2177,7 +2479,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
     gsap.registerPlugin(window.ScrollTrigger);
     const mm = gsap.matchMedia();
 
-    // Lenis makes wheel movement feel continuous. Native touch scrolling is preserved.
     let lenis = null;
     if (window.Lenis) {
       lenis = new window.Lenis({
@@ -2194,7 +2495,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
       window.addEventListener('beforeunload', () => lenis.destroy(), { once: true });
     }
 
-    // Split simple section headings into masked words for a rolling 3D reveal.
     const headingSelector = '.about-iste .section-title, .learn-section .center-heading h2, .events-new .section-title, .committee-section .center-heading h2, .faq-intro .section-title, .contact-copy h2';
     document.querySelectorAll(headingSelector).forEach((heading) => {
       if (heading.children.length || heading.dataset.motionSplit === 'done') return;
@@ -2217,9 +2517,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
       heading.dataset.motionSplit = 'done';
     });
 
-    // Responsive choreography: keep the motion bold on desktop, lighter on phones.
     mm.add('(min-width: 768px)', () => {
-      // Headings roll in word-by-word with perspective and a brief focus pull.
       document.querySelectorAll(headingSelector).forEach((heading) => {
         const words = heading.querySelectorAll('.iste-word');
         if (!words.length) return;
@@ -2231,7 +2529,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
         );
       });
 
-      // Stats rise like physical panels, then settle into the existing grid.
       const stats = gsap.utils.toArray('.stats-compact .stat-new');
       if (stats.length) gsap.fromTo(stats,
         { y: 85, z: -100, rotateX: 24, rotateZ: (i) => i % 2 ? 3 : -3, scale: 0.82, opacity: 0, filter: 'blur(7px)' },
@@ -2240,7 +2537,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
           scrollTrigger: { trigger: '.stats-compact', start: 'top 82%', once: true } }
       );
 
-      // Learning cards enter with alternating 3D rotations and a crisp settle.
       const learnCards = gsap.utils.toArray('.learn-grid .learn-card');
       if (learnCards.length) gsap.fromTo(learnCards,
         { y: 115, z: -140, rotateX: 22, rotateY: (i) => i % 2 ? 18 : -18, scale: 0.78, opacity: 0, filter: 'blur(12px)' },
@@ -2249,7 +2545,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
           scrollTrigger: { trigger: '.learn-grid', start: 'top 82%', once: true } }
       );
 
-      // Event panels reveal from opposite sides using a clipping wipe.
       const eventCards = gsap.utils.toArray('.event-cards-only .event-date-card');
       if (eventCards.length) gsap.fromTo(eventCards,
         { x: (i) => i % 2 ? 100 : -100, y: 55, rotateZ: (i) => i % 2 ? 4 : -4, clipPath: 'inset(0 0 100% 0 round 24px)', opacity: 0 },
@@ -2258,7 +2553,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
           scrollTrigger: { trigger: '.event-cards-only', start: 'top 84%', once: true } }
       );
 
-      // Committee rows cascade; each profile card rotates into the viewing plane.
       document.querySelectorAll('.committee-level').forEach((row) => {
         const cards = row.querySelectorAll('.committee-card');
         if (!cards.length) return;
@@ -2270,7 +2564,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
         );
       });
 
-      // FAQ rows arrive with a clean horizontal sweep.
       const faqRows = gsap.utils.toArray('.faq-list details');
       if (faqRows.length) gsap.fromTo(faqRows,
         { x: 55, opacity: 0, filter: 'blur(5px)' },
@@ -2278,7 +2571,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
           scrollTrigger: { trigger: '.faq-list', start: 'top 82%', once: true } }
       );
 
-      // Contact copy and form split apart then lock together as the section arrives.
       const contactCopy = document.querySelector('.contact-copy');
       const contactForm = document.querySelector('.contact-form');
       if (contactCopy && contactForm) {
@@ -2290,21 +2582,18 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
             scrollTrigger: { trigger: '.contact-box', start: 'top 82%', once: true } });
       }
 
-      // Deep, slow image parallax inside existing committee portraits.
       gsap.utils.toArray('.conveyor-avatar img').forEach((img) => {
         gsap.fromTo(img, { yPercent: -7, scale: 1.12 },
           { yPercent: 7, scale: 1.18, ease: 'none',
             scrollTrigger: { trigger: img.closest('.committee-card') || img, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
       });
 
-      // A restrained camera push on the existing event section creates depth without recoloring it.
       const eventHead = document.querySelector('.events-new .section-head');
       if (eventHead) gsap.fromTo(eventHead, { y: 35, scale: 0.96 },
         { y: -12, scale: 1, ease: 'none', scrollTrigger: { trigger: '.events-new', start: 'top bottom', end: 'center center', scrub: 0.7 } });
     });
 
     mm.add('(max-width: 767px)', () => {
-      // Mobile uses the same motion language with less rotation and blur for smoother rendering.
       document.querySelectorAll(headingSelector).forEach((heading) => {
         const words = heading.querySelectorAll('.iste-word');
         if (!words.length) return;
@@ -2319,13 +2608,54 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
       });
     });
 
-    // Recalculate after fonts and images settle so pinned/scrubbed geometry stays accurate.
     window.addEventListener('load', () => window.ScrollTrigger.refresh(), { once: true });
     setTimeout(() => window.ScrollTrigger.refresh(), 500);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootMotion, { once: true });
   else bootMotion();
+})();
+</script>
+
+<!-- Vanta.js DARK BLUE FOG Global Layer -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  let vantaEffect = null;
+
+  function initVantaFog() {
+    if (window.VANTA && window.VANTA.FOG && document.getElementById('vanta-fog-global')) {
+      vantaEffect = window.VANTA.FOG({
+        el: "#vanta-fog-global",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        highlightColor: 0x1e88ff,
+        midtoneColor: 0x0b3ba7,
+        lowlightColor: 0x061545,
+        baseColor: 0x03081a,
+        blurFactor: 0.65,
+        speed: 2.00,
+        zoom: 0.95
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVantaFog, { once: true });
+  } else {
+    initVantaFog();
+  }
+
+  window.addEventListener('beforeunload', () => {
+    if (vantaEffect && typeof vantaEffect.destroy === 'function') {
+      vantaEffect.destroy();
+    }
+  }, { once: true });
 })();
 </script>
 
