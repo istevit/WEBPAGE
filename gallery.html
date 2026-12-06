@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D Gallery | ISTE Student Chapter · VIT Mumbai</title>
+<link rel="icon" type="image/webp" href="iste-logo.webp">
+<meta name="description" content="Explore 30 moments from the ISTE Student Chapter at Vidyalankar Institute of Technology, Mumbai in an interactive 360° 3D Dome Gallery.">
+<meta name="theme-color" content="#020b12">
+
+<!-- Google Fonts: DM Sans & Space Grotesk -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   AURORA TEAL / EMERALD-CYAN LIQUID GLASS THEME
+   ========================================================================== */
+:root {
+  --bg-deep: #020b12;
+  --bg-mid: #042838;
+  --teal: #2dd4bf;
+  --aqua: #00f5d4;
+  --ice: #ccfbf1;
+  --white: #ffffff;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --dome-perspective: 960px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--white);
+  background: radial-gradient(circle at 50% 38%, #073847 0%, #031c28 52%, #020b12 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--aqua);
+  outline-offset: 3px;
+}
+
+/* Hidden SVG Liquid Glass Filter Registry */
+.liquid-glass-svg-defs {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   FIXED FULL-SCREEN VANTA.JS AURORA TEAL FOG BACKGROUND
+   ========================================================================== */
+#vanta-fog-gallery {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Subtle edge vignette for crisp card contrast */
+.fog-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(2, 11, 18, 0.04) 20%, rgba(2, 11, 18, 0.48) 100%);
+}
+
+/* ==========================================================================
+   MATCHING FLOATING LIQUID GLASS PILL NAVBAR (AURORA TEAL TINT)
+   ========================================================================== */
+.nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1240px, calc(100% - 36px));
+  z-index: 30;
+  background: linear-gradient(135deg, rgba(4, 34, 46, 0.56) 0%, rgba(8, 56, 68, 0.42) 100%);
+  backdrop-filter: url(#liquid-glass-nav-filter) blur(3.6px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(153, 246, 228, 0.30);
+  border-radius: 999px;
+  padding: 9px 11px 9px 14px;
+  box-shadow:
+    0 18px 48px rgba(1, 9, 15, 0.44),
+    inset 0 1.5px 1px rgba(204, 251, 241, 0.54),
+    inset 0 -1px 1px rgba(0, 245, 212, 0.26);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  overflow: hidden;
+  transition: top 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
+}
+
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(45, 212, 191, 0.08) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav > * {
+  position: relative;
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(204, 251, 241, 0.92));
+  color: #042838;
+  display: grid;
+  place-items: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  box-shadow: 0 6px 18px rgba(1, 9, 15, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-apple);
+}
+
+.brand:hover .logo {
+  transform: scale(1.05);
+}
+
+.logo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.logo-fallback {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #042838;
+  letter-spacing: -0.04em;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  min-width: 0;
+}
+
+.brand-copy strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 8px rgba(1, 9, 15, 0.38);
+}
+
+.brand-copy small {
+  font-size: 9px;
+  color: rgba(153, 246, 228, 0.90);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-top: 3px;
+}
+
+.links {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.links a {
+  position: relative;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: rgba(232, 252, 248, 0.82);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.links a:after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 5px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--aqua), #ffffff);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s var(--ease-apple);
+}
+
+.links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.links a:hover:after,
+.links a.active:after {
+  transform: scaleX(1);
+}
+
+.links a.active {
+  color: #ffffff;
+  background: rgba(0, 245, 212, 0.12);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid rgba(153, 246, 228, 0.24);
+  border-radius: 999px;
+  color: rgba(204, 251, 241, 0.94);
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.nav-status i {
+  width: 6px;
+  height: 6px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+  animation: statusPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
+  50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.08); }
+}
+
+.nav-cta {
+  background: linear-gradient(135deg, #ffffff 0%, #ccfbf1 100%) !important;
+  color: #042838 !important;
+  padding: 11px 18px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 22px rgba(1, 9, 15, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background 0.2s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ffffff 0%, #99f6e4 100%) !important;
+  box-shadow: 0 12px 28px rgba(0, 245, 212, 0.36);
+}
+
+.mobile-toggle {
+  display: none;
+}
+
+/* Mobile Full-Screen Glass Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 16, 24, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  padding: 95px 30px 40px;
+  gap: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-apple), visibility 0.3s var(--ease-apple);
+  overflow-y: auto;
+}
+
+.mobile-drawer.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-drawer a {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(153, 246, 228, 0.16);
+}
+
+.mobile-drawer a.active {
+  color: var(--aqua);
+}
+
+.mobile-drawer .drawer-cta {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #99f6e4 100%);
+  color: #042838;
+  border-radius: 999px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   PURE 30-IMAGE CSS 3D SPHERICAL DOME GALLERY (INSIDE THE SPHERE)
+   ========================================================================== */
+.dome-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10;
+  overflow: hidden;
+  perspective: var(--dome-perspective);
+  perspective-origin: 50% 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dome-viewport.dragging {
+  cursor: grabbing;
+}
+
+.dome-camera {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Individual 3D Photo Card */
+.dome-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 268px;
+  height: 186px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid rgba(153, 246, 228, 0.34);
+  background: linear-gradient(145deg, rgba(11, 122, 140, 0.42), rgba(2, 16, 24, 0.85));
+  box-shadow:
+    0 18px 42px rgba(1, 8, 14, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(0, 245, 212, 0.22);
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dome-card:hover {
+  border-color: rgba(0, 245, 212, 0.88);
+  box-shadow:
+    0 22px 54px rgba(1, 8, 14, 0.65),
+    0 0 26px rgba(0, 245, 212, 0.34),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.68);
+}
+
+.dome-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-apple);
+}
+
+.dome-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Stylized Offline Fallback Gradient if an image fails to load */
+.dome-card.img-fallback {
+  background: linear-gradient(135deg, #06394a 0%, #0b7a8c 50%, #031926 100%);
+}
+
+.dome-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 11, 18, 0.05) 35%, rgba(2, 11, 18, 0.78) 82%, rgba(2, 11, 18, 0.94) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 14px;
+  pointer-events: none;
+}
+
+.dome-card-tag {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  margin-bottom: 3px;
+}
+
+.dome-card-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   MINIMAL FLOATING BOTTOM HINT PILL (ONLY EXTRA UI)
+   ========================================================================== */
+.dome-hint-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(4, 34, 46, 0.56) 0%, rgba(8, 56, 68, 0.42) 100%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(153, 246, 228, 0.28);
+  box-shadow:
+    0 12px 32px rgba(1, 9, 15, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  color: rgba(230, 255, 250, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ==========================================================================
+   CLEAN LIQUID GLASS LIGHTBOX MODAL
+   ========================================================================== */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 11, 18, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.gallery-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-shell {
+  position: relative;
+  width: min(820px, 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(11, 104, 118, 0.28) 52%, rgba(2, 16, 24, 0.86) 100%);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(153, 246, 228, 0.34);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(0, 245, 212, 0.26);
+  transform: scale(0.93) translateY(14px);
+  transition: transform 0.3s var(--ease-apple);
+}
+
+.gallery-lightbox.open .lightbox-shell {
+  transform: scale(1) translateY(0);
+}
+
+.lightbox-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #06394a 0%, #0b7a8c 50%, #031926 100%);
+  overflow: hidden;
+}
+
+.lightbox-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(2, 14, 22, 0.62);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s var(--ease-apple), background 0.2s ease, border-color 0.2s ease;
+  z-index: 2;
+}
+
+.lightbox-close:hover {
+  background: rgba(0, 245, 212, 0.26);
+  border-color: var(--aqua);
+  transform: scale(1.06);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(2, 14, 22, 0.58);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s var(--ease-apple), background 0.2s ease, border-color 0.2s ease;
+  z-index: 2;
+}
+
+.lightbox-nav:hover {
+  background: rgba(0, 245, 212, 0.26);
+  border-color: rgba(153, 246, 228, 0.7);
+  transform: translateY(-50%) scale(1.07);
+}
+
+.lightbox-prev { left: 14px; }
+.lightbox-next { right: 14px; }
+
+.lightbox-body {
+  padding: 18px 24px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lightbox-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.lightbox-tag {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #99f6e4;
+  background: rgba(0, 245, 212, 0.16);
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.lightbox-date {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(226, 252, 248, 0.8);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lightbox-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+}
+
+.lightbox-counter {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 1050px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+  }
+  .links,
+  .nav-status {
+    display: none;
+  }
+  .mobile-toggle {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(153, 246, 228, 0.32);
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --dome-perspective: 720px;
+  }
+  .nav {
+    top: 10px;
+    width: calc(100% - 18px);
+    padding: 8px 10px;
+    border-radius: 22px;
+  }
+  .brand-copy small,
+  .nav-cta {
+    display: none !important;
+  }
+  .brand-copy strong {
+    font-size: 12px;
+  }
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+  .dome-card {
+    width: 210px;
+    height: 148px;
+    border-radius: 15px;
+  }
+  .dome-card-title {
+    font-size: 12px;
+  }
+  .dome-hint-pill {
+    bottom: 16px;
+    font-size: 11px;
+    padding: 8px 14px;
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+  }
+  .lightbox-body {
+    padding: 16px 18px 18px;
+  }
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========================================================================
+     HIDDEN SVG LIQUID GLASS OPTICAL FILTER (scale=19, aberration=19, bevel=37)
+     ======================================================================== -->
+<svg class="liquid-glass-svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <filter id="liquid-glass-nav-filter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feImage id="lg-nav-map" result="dispMap" preserveAspectRatio="none" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="21.5" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+      <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="redOnly" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="19" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+      <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="greenOnly" />
+      <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="16.5" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+      <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blueOnly" />
+      <feBlend in="redOnly" in2="greenOnly" mode="screen" result="rg" />
+      <feBlend in="rg" in2="blueOnly" mode="screen" result="rgb" />
+      <feGaussianBlur in="rgb" stdDeviation="0.6" />
+    </filter>
+  </defs>
+</svg>
+
+<!-- Fixed Full-Screen Vanta.js Aurora Teal FOG Background -->
+<div id="vanta-fog-gallery" aria-hidden="true"></div>
+<div class="fog-vignette" aria-hidden="true"></div>
+
+<!-- ========================================================================
+     MATCHING FLOATING LIQUID GLASS PILL NAVBAR
+     ======================================================================== -->
+<nav class="nav" id="mainNav" aria-label="Main Navigation">
+  <a class="brand" href="index.html#home">
+    <div class="logo logo-image">
+      <img src="iste-logo.webp" alt="ISTE logo — go to homepage" width="42" height="42" decoding="async" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'logo-fallback\'>ISTE</span>';">
+    </div>
+    <div class="brand-copy">
+      <strong>ISTE Student Chapter</strong>
+      <small>Vidyalankar Institute of Technology</small>
+    </div>
+  </a>
+
+  <div class="links">
+    <a href="index.html#about">About</a>
+    <a href="index.html#events">Events</a>
+    <a href="index.html#team">Committee</a>
+    <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <div class="nav-status"><i></i> 2026–27 Chapter</div>
+    <a class="nav-cta" href="index.html#contact">Join the Chapter ↗</a>
+    <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation menu" aria-controls="mobileDrawer" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <a href="index.html#about" class="drawer-link">About Chapter</a>
+  <a href="index.html#events" class="drawer-link">Events Calendar</a>
+  <a href="index.html#team" class="drawer-link">Committee Hierarchy</a>
+  <a href="gallery.html" class="drawer-link active" aria-current="page">3D Gallery</a>
+  <a href="index.html#contact" class="drawer-link">Contact</a>
+  <a href="index.html#contact" class="drawer-cta drawer-link">Join the Chapter ↗</a>
+</div>
+
+<!-- ========================================================================
+     FULL-VIEWPORT 30-IMAGE 3D DOME STAGE
+     ======================================================================== -->
+<main class="dome-viewport" id="domeViewport" aria-label="Interactive 360 degree 3D photo dome">
+  <div class="dome-camera" id="domeCamera"></div>
+</main>
+
+<!-- Single Minimal Bottom Hint Pill -->
+<div class="dome-hint-pill">Drag to explore 360° · Click any photo</div>
+
+<!-- ========================================================================
+     LIQUID GLASS LIGHTBOX MODAL
+     ======================================================================== -->
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lightbox-shell">
+    <div class="lightbox-media">
+      <img id="lightboxImg" src="" alt="ISTE Gallery Moment" />
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+    </div>
+    <div class="lightbox-body">
+      <div>
+        <div class="lightbox-badges">
+          <span class="lightbox-tag" id="lightboxTag">Event</span>
+          <span class="lightbox-date" id="lightboxDate">2026</span>
+        </div>
+        <h2 class="lightbox-title" id="lightboxTitle">Moment Title</h2>
+      </div>
+      <div class="lightbox-counter" id="lightboxCounter">01 / 30</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     VANTA.JS AURORA TEAL FOG (Three.js r134 + Vanta FOG)
+     ======================================================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     1. EASY-TO-EDIT 30 IMAGES ARRAY (REPLACE `src` WITH YOUR LOCAL PHOTOS)
+     ======================================================================== */
+  const GALLERY_IMAGES = [
+    { title: "Version Beta Hackathon", tag: "Hackathon", date: "Oct 2026", src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80" },
+    { title: "Midnight Code Sprint", tag: "Coding", date: "Oct 2026", src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80" },
+    { title: "Autonomous Robo Wars", tag: "Robotics", date: "Nov 2026", src: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80" },
+    { title: "Gen-AI & LLM Workshop", tag: "AI / ML", date: "Nov 2026", src: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80" },
+    { title: "Embedded PCB Makerspace", tag: "Hardware", date: "Sep 2026", src: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" },
+    { title: "Auditorium Tech Keynote", tag: "Tech Talk", date: "Sep 2026", src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80" },
+    { title: "Cyber CTF Marathon", tag: "Security", date: "Oct 2026", src: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80" },
+    { title: "UI/UX Design Jam", tag: "Design", date: "Aug 2026", src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80" },
+    { title: "Cloud Native Bootcamp", tag: "Cloud", date: "Nov 2026", src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" },
+    { title: "Core Team Planning", tag: "Committee", date: "Aug 2026", src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" },
+    { title: "IoT Sensor Prototyping", tag: "IoT Lab", date: "Sep 2026", src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" },
+    { title: "Full-Stack Buildathon", tag: "Web Dev", date: "Oct 2026", src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" },
+    { title: "FPV Drone Showcase", tag: "Aero Tech", date: "Dec 2026", src: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=900&q=80" },
+    { title: "Alumni Fireside Chat", tag: "Industry", date: "Sep 2026", src: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80" },
+    { title: "AR / VR Spatial Demo", tag: "XR Lab", date: "Nov 2026", src: "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=900&q=80" },
+    { title: "Competitive Coding Finals", tag: "ICPC Prep", date: "Oct 2026", src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" },
+    { title: "Open Source Summit", tag: "Git & OSS", date: "Sep 2026", src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" },
+    { title: "Campus Tech Expo", tag: "Showcase", date: "Dec 2026", src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80" },
+    { title: "Data Science Deep Dive", tag: "Analytics", date: "Oct 2026", src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" },
+    { title: "3D Printing & CAD Lab", tag: "Fabrication", date: "Nov 2026", src: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" },
+    { title: "Freshers Orientation", tag: "Community", date: "Aug 2026", src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80" },
+    { title: "Web3 & Blockchain Lab", tag: "Web3", date: "Nov 2026", src: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=900&q=80" },
+    { title: "Linux & DevOps Night", tag: "Systems", date: "Oct 2026", src: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=900&q=80" },
+    { title: "Demo Day Pitches", tag: "Startups", date: "Dec 2026", src: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=80" },
+    { title: "Circuit Debugging Sprint", tag: "Electronics", date: "Sep 2026", src: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=900&q=80" },
+    { title: "Esports LAN Arena", tag: "Gaming", date: "Nov 2026", src: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" },
+    { title: "Product Strategy Panel", tag: "Leadership", date: "Oct 2026", src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80" },
+    { title: "Neural Vision Workshop", tag: "Deep Tech", date: "Dec 2026", src: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&q=80" },
+    { title: "ISTE Annual Awards", tag: "Celebration", date: "Dec 2026", src: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80" },
+    { title: "VIT Chapter Family", tag: "Memories", date: "Dec 2026", src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" }
+  ];
+
+  /* ========================================================================
+     2. PROCEDURAL LIQUID GLASS DISPLACEMENT MAP (bevelDepth = 37)
+     ======================================================================== */
+  function buildBevelDisplacementMap(width, height, borderRadiusPx, bevelDepthPct) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const imgData = ctx.createImageData(width, height);
+    const data = imgData.data;
+
+    const halfW = width * 0.5;
+    const halfH = height * 0.5;
+    const r = Math.min(borderRadiusPx, halfW, halfH);
+    const bevelPx = Math.max(4, Math.min(halfW, halfH) * (bevelDepthPct / 100));
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const px = x - halfW + 0.5;
+        const py = y - halfH + 0.5;
+        const qx = Math.abs(px) - (halfW - r);
+        const qy = Math.abs(py) - (halfH - r);
+
+        const outsideDist = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
+        const insideDist = Math.min(Math.max(qx, qy), 0);
+        const sdf = outsideDist + insideDist - r;
+
+        let dx = 0;
+        let dy = 0;
+
+        if (sdf < 0 && sdf > -bevelPx) {
+          const t = -sdf / bevelPx;
+          const strength = Math.pow(1 - t, 1.85);
+          let nx = 0, ny = 0;
+          if (qx > 0 && qy > 0) {
+            const len = Math.hypot(qx, qy) || 1;
+            nx = (qx / len) * Math.sign(px);
+            ny = (qy / len) * Math.sign(py);
+          } else if (qx > qy) {
+            nx = Math.sign(px);
+          } else {
+            ny = Math.sign(py);
+          }
+          dx = -nx * strength;
+          dy = -ny * strength;
+        }
+
+        const idx = (y * width + x) * 4;
+        data[idx] = Math.round(128 + dx * 127);
+        data[idx + 1] = Math.round(128 + dy * 127);
+        data[idx + 2] = 128;
+        data[idx + 3] = 255;
+      }
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    return canvas.toDataURL('image/png');
+  }
+
+  function initLiquidGlassNav() {
+    const navMapEl = document.getElementById('lg-nav-map');
+    if (navMapEl) {
+      const url = buildBevelDisplacementMap(256, 64, 32, 37);
+      navMapEl.setAttribute('href', url);
+      navMapEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+    }
+  }
+
+  /* ========================================================================
+     3. VANTA.JS AURORA TEAL FOG INITIALIZATION (WITH GRACEFUL FALLBACK)
+     ======================================================================== */
+  let vantaEffect = null;
+
+  function initVantaFog() {
+    try {
+      if (window.VANTA && window.VANTA.FOG && document.getElementById('vanta-fog-gallery')) {
+        vantaEffect = window.VANTA.FOG({
+          el: "#vanta-fog-gallery",
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          highlightColor: 0x00f5d4,
+          midtoneColor: 0x0b7a8c,
+          lowlightColor: 0x042838,
+          baseColor: 0x020b12,
+          blurFactor: 0.65,
+          speed: 1.85,
+          zoom: 0.92
+        });
+      }
+    } catch (err) {
+      // Graceful CSS radial gradient fallback remains visible
+    }
+  }
+
+  /* ========================================================================
+     4. MOBILE MENU DRAWER
+     ======================================================================== */
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+
+  if (mobileToggle && mobileDrawer) {
+    function setMenuOpen(isOpen) {
+      mobileDrawer.classList.toggle('open', isOpen);
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileToggle.textContent = isOpen ? '✕' : '☰';
+    }
+    mobileToggle.addEventListener('click', () => setMenuOpen(!mobileDrawer.classList.contains('open')));
+    mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+  }
+
+  /* ========================================================================
+     5. 30-IMAGE HARDWARE-ACCELERATED CSS 3D DOME ENGINE
+     ======================================================================== */
+  const viewport = document.getElementById('domeViewport');
+  const cameraEl = document.getElementById('domeCamera');
+  const DEG2RAD = Math.PI / 180;
+
+  // Responsive dome radius & perspective
+  function getDomeMetrics() {
+    const isMobile = window.innerWidth <= 640;
+    return {
+      perspective: isMobile ? 720 : 960,
+      radius: isMobile ? 430 : 560
+    };
+  }
+
+  let metrics = getDomeMetrics();
+  const cardNodes = [];
+
+  // Build 30 cards across 3 staggered latitude rings of 10 cards each
+  const RINGS = [
+    { pitchDeg: -23, offsetDeg: 18, count: 10 },
+    { pitchDeg: 0,   offsetDeg: 0,  count: 10 },
+    { pitchDeg: 23,  offsetDeg: 18, count: 10 }
+  ];
+
+  let imgIdx = 0;
+  RINGS.forEach(ring => {
+    for (let j = 0; j < ring.count && imgIdx < GALLERY_IMAGES.length; j++) {
+      const item = GALLERY_IMAGES[imgIdx];
+      const currentIdx = imgIdx;
+      const yawDeg = j * 36 + ring.offsetDeg;
+      const pitchDeg = ring.pitchDeg;
+
+      const card = document.createElement('div');
+      card.className = 'dome-card';
+      card.dataset.index = String(currentIdx);
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.title;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      img.draggable = false;
+      img.onerror = () => {
+        img.style.display = 'none';
+        card.classList.add('img-fallback');
+      };
+
+      const overlay = document.createElement('div');
+      overlay.className = 'dome-card-overlay';
+      overlay.innerHTML = `
+        <span class="dome-card-tag">${item.tag}</span>
+        <strong class="dome-card-title">${item.title}</strong>
+      `;
+
+      card.appendChild(img);
+      card.appendChild(overlay);
+      cameraEl.appendChild(card);
+
+      cardNodes.push({
+        el: card,
+        index: currentIdx,
+        yawDeg,
+        pitchDeg,
+        yawRad: yawDeg * DEG2RAD,
+        pitchRad: pitchDeg * DEG2RAD
+      });
+
+      imgIdx++;
+    }
+  });
+
+  function positionCardsOnDome() {
+    metrics = getDomeMetrics();
+    const r = metrics.radius;
+    cardNodes.forEach(node => {
+      node.el.style.transform =
+        `translate(-50%, -50%) rotateY(${node.yawDeg}deg) rotateX(${node.pitchDeg}deg) translateZ(${-r}px)`;
+    });
+  }
+
+  positionCardsOnDome();
+  window.addEventListener('resize', positionCardsOnDome);
+
+  // Camera drag & inertia state
+  let isDragging = false;
+  let lastX = 0, lastY = 0;
+  let totalDragDist = 0;
+  let clickedCardIndex = -1;
+
+  let camYaw = 0, targetYaw = 0, yawVel = 0;
+  let camPitch = 0, targetPitch = 0, pitchVel = 0;
+  const MAX_PITCH = 36; // Clamped -36deg to +36deg
+  let lightboxOpen = false;
+  let activeLightboxIndex = 0;
+
+  // Natural grab-the-wall pointer/touch drag
+  viewport.addEventListener('pointerdown', (e) => {
+    if (lightboxOpen) return;
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    totalDragDist = 0;
+    yawVel = 0;
+    pitchVel = 0;
+
+    const cardEl = e.target.closest('.dome-card');
+    clickedCardIndex = cardEl ? parseInt(cardEl.dataset.index, 10) : -1;
+
+    viewport.classList.add('dragging');
+    viewport.setPointerCapture(e.pointerId);
+  });
+
+  viewport.addEventListener('pointermove', (e) => {
+    if (!isDragging || lightboxOpen) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    totalDragDist += Math.hypot(dx, dy);
+
+    const sens = window.innerWidth <= 640 ? 0.24 : 0.18;
+    // Grab-the-wall direction: drag right -> wall moves right (decrease camYaw); drag down -> wall moves down (increase camPitch)
+    yawVel = -dx * sens;
+    pitchVel = dy * sens;
+
+    targetYaw += yawVel;
+    targetPitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, targetPitch + pitchVel));
+  });
+
+  function handlePointerUp(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    viewport.classList.remove('dragging');
+    if (viewport.hasPointerCapture(e.pointerId)) {
+      viewport.releasePointerCapture(e.pointerId);
+    }
+
+    // Distinguish click from drag (< 6px movement opens lightbox)
+    if (totalDragDist < 6 && clickedCardIndex >= 0 && !lightboxOpen) {
+      openLightbox(clickedCardIndex);
+    }
+    clickedCardIndex = -1;
+  }
+
+  viewport.addEventListener('pointerup', handlePointerUp);
+  viewport.addEventListener('pointercancel', handlePointerUp);
+
+  /* ========================================================================
+     6. MAIN ANIMATION LOOP + VIEW-SPACE BACKFACE / BEHIND-CAMERA CULLING
+     ======================================================================== */
+  function animateDome() {
+    requestAnimationFrame(animateDome);
+
+    if (!isDragging) {
+      targetYaw += yawVel;
+      targetPitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, targetPitch + pitchVel));
+      yawVel *= 0.93;
+      pitchVel *= 0.90;
+
+      // Gentle idle auto-drift when not dragging
+      if (!lightboxOpen) {
+        targetYaw += 0.045;
+      }
+    }
+
+    camYaw += (targetYaw - camYaw) * 0.10;
+    camPitch += (targetPitch - camPitch) * 0.10;
+
+    // Place camera origin at the eye (+perspective) so user is INSIDE the dome
+    cameraEl.style.transform =
+      `translateZ(${metrics.perspective}px) rotateX(${camPitch.toFixed(3)}deg) rotateY(${camYaw.toFixed(3)}deg)`;
+
+    // View-space dot product / facing Z relative to current camera yaw & pitch
+    const camYawRad = camYaw * DEG2RAD;
+    const camPitchRad = camPitch * DEG2RAD;
+    const sinCamP = Math.sin(camPitchRad);
+    const cosCamP = Math.cos(camPitchRad);
+
+    for (let i = 0; i < cardNodes.length; i++) {
+      const node = cardNodes[i];
+      const relYaw = camYawRad + node.yawRad;
+
+      // View-space Z of the card's unit vector after rotateY(camYaw) then rotateX(camPitch)
+      // facing > 0 means card is in front of the viewer (-Z direction)
+      const facing =
+        Math.cos(node.pitchRad) * Math.cos(relYaw) * cosCamP -
+        Math.sin(node.pitchRad) * sinCamP;
+
+      if (facing <= 0.12) {
+        node.el.style.opacity = '0';
+        node.el.style.visibility = 'hidden';
+        node.el.style.pointerEvents = 'none';
+      } else {
+        // Smooth fade-in from 0.12 -> 0.42 so cards never pop abruptly
+        const alpha = Math.min(1, (facing - 0.12) / 0.30);
+        node.el.style.opacity = alpha.toFixed(3);
+        node.el.style.visibility = 'visible';
+        node.el.style.pointerEvents = alpha > 0.35 ? 'auto' : 'none';
+      }
+    }
+  }
+
+  /* ========================================================================
+     7. LIQUID GLASS LIGHTBOX MODAL
+     ======================================================================== */
+  const lbModal = document.getElementById('galleryLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbTitle = document.getElementById('lightboxTitle');
+  const lbTag = document.getElementById('lightboxTag');
+  const lbDate = document.getElementById('lightboxDate');
+  const lbCounter = document.getElementById('lightboxCounter');
+
+  function renderLightbox(index) {
+    activeLightboxIndex = (index + GALLERY_IMAGES.length) % GALLERY_IMAGES.length;
+    const item = GALLERY_IMAGES[activeLightboxIndex];
+    lbImg.style.display = 'block';
+    lbImg.src = item.src;
+    lbImg.alt = item.title;
+    lbImg.onerror = () => { lbImg.style.display = 'none'; };
+    lbTitle.textContent = item.title;
+    lbTag.textContent = item.tag;
+    lbDate.textContent = item.date;
+    lbCounter.textContent = `${String(activeLightboxIndex + 1).padStart(2, '0')} / ${GALLERY_IMAGES.length}`;
+  }
+
+  function openLightbox(index) {
+    lightboxOpen = true;
+    renderLightbox(index);
+    lbModal.classList.add('open');
+    lbModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeLightbox() {
+    lightboxOpen = false;
+    lbModal.classList.remove('open');
+    lbModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', () => renderLightbox(activeLightboxIndex - 1));
+  document.getElementById('lightboxNext').addEventListener('click', () => renderLightbox(activeLightboxIndex + 1));
+  lbModal.addEventListener('click', (e) => {
+    if (e.target === lbModal) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightboxOpen) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderLightbox(activeLightboxIndex - 1);
+    if (e.key === 'ArrowRight') renderLightbox(activeLightboxIndex + 1);
+  });
+
+  /* ========================================================================
+     8. BOOT ON WINDOW LOAD
+     ======================================================================== */
+  window.onload = function () {
+    initLiquidGlassNav();
+    initVantaFog();
+    animateDome();
+  };
+
+  window.addEventListener('beforeunload', () => {
+    if (vantaEffect && typeof vantaEffect.destroy === 'function') {
+      vantaEffect.destroy();
+    }
+  }, { once: true });
+})();
+</script>
+
+</body>
+</html>
