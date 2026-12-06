@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>3D Gallery | ISTE Student Chapter · VIT Mumbai</title>
-<link rel="icon" type="image/webp" href="iste-logo.webp">
-<meta name="description" content="Explore 30 moments from the ISTE Student Chapter at Vidyalankar Institute of Technology, Mumbai in an interactive 360° 3D Dome Gallery.">
+<link rel="icon" type="image/webp" href="./iste-logo.webp">
+<meta name="description" content="Explore 48 moments from the ISTE Student Chapter at Vidyalankar Institute of Technology, Mumbai in an interactive 360° 3D Dome Gallery.">
 <meta name="theme-color" content="#020b12">
 
 <!-- Google Fonts: DM Sans & Space Grotesk -->
@@ -25,7 +25,7 @@
   --ice: #ccfbf1;
   --white: #ffffff;
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
-  --dome-perspective: 960px;
+  --dome-perspective: 1180px;
 }
 
 *, *::before, *::after {
@@ -92,7 +92,7 @@ button {
 }
 
 /* ==========================================================================
-   MATCHING FLOATING LIQUID GLASS PILL NAVBAR (AURORA TEAL TINT)
+   MATCHING FLOATING LIQUID GLASS PILL NAVBAR (STRICTLY ABOVE 3D LAYER)
    ========================================================================== */
 .nav {
   position: fixed;
@@ -100,8 +100,9 @@ button {
   left: 50%;
   transform: translateX(-50%);
   width: min(1240px, calc(100% - 36px));
-  z-index: 30;
-  background: linear-gradient(135deg, rgba(4, 34, 46, 0.56) 0%, rgba(8, 56, 68, 0.42) 100%);
+  z-index: 9999 !important;
+  pointer-events: auto;
+  background: linear-gradient(135deg, rgba(4, 34, 46, 0.62) 0%, rgba(8, 56, 68, 0.48) 100%);
   backdrop-filter: url(#liquid-glass-nav-filter) blur(3.6px) saturate(165%);
   -webkit-backdrop-filter: blur(18px) saturate(170%);
   border: 1px solid rgba(153, 246, 228, 0.30);
@@ -139,6 +140,7 @@ button {
   gap: 12px;
   font-weight: 700;
   min-width: 0;
+  cursor: pointer;
 }
 
 .logo {
@@ -212,20 +214,21 @@ button {
 
 .links a {
   position: relative;
-  padding: 10px 16px;
+  padding: 10px 15px;
   border-radius: 999px;
-  color: rgba(232, 252, 248, 0.82);
+  color: rgba(232, 252, 248, 0.84);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
+  cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .links a:after {
   content: "";
   position: absolute;
-  left: 16px;
-  right: 16px;
+  left: 15px;
+  right: 15px;
   bottom: 5px;
   height: 2px;
   background: linear-gradient(90deg, var(--aqua), #ffffff);
@@ -236,7 +239,7 @@ button {
 }
 
 .links a:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
 }
 
@@ -247,7 +250,7 @@ button {
 
 .links a.active {
   color: #ffffff;
-  background: rgba(0, 245, 212, 0.12);
+  background: rgba(0, 245, 212, 0.14);
 }
 
 .nav-right {
@@ -297,6 +300,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  cursor: pointer;
   transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background 0.2s ease;
 }
 
@@ -304,6 +308,10 @@ button {
   transform: translateY(-2px);
   background: linear-gradient(135deg, #ffffff 0%, #99f6e4 100%) !important;
   box-shadow: 0 12px 28px rgba(0, 245, 212, 0.36);
+}
+
+.mobile-home-pill {
+  display: none;
 }
 
 .mobile-toggle {
@@ -314,10 +322,10 @@ button {
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  background: rgba(2, 16, 24, 0.94);
+  background: rgba(2, 16, 24, 0.95);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  z-index: 25;
+  z-index: 9998 !important;
   display: flex;
   flex-direction: column;
   padding: 95px 30px 40px;
@@ -361,7 +369,7 @@ button {
 }
 
 /* ==========================================================================
-   PURE 30-IMAGE CSS 3D SPHERICAL DOME GALLERY (INSIDE THE SPHERE)
+   EXPANDED 48-IMAGE CSS 3D SPHERICAL DOME GALLERY (ISOLATED STACKING CONTEXT)
    ========================================================================== */
 .dome-viewport {
   position: fixed;
@@ -370,6 +378,7 @@ button {
   height: 100vh;
   height: 100dvh;
   z-index: 10;
+  isolation: isolate;
   overflow: hidden;
   perspective: var(--dome-perspective);
   perspective-origin: 50% 50%;
@@ -396,8 +405,8 @@ button {
   position: absolute;
   top: 0;
   left: 0;
-  width: 268px;
-  height: 186px;
+  width: 288px;
+  height: 200px;
   border-radius: 18px;
   overflow: hidden;
   cursor: pointer;
@@ -435,7 +444,6 @@ button {
   transform: scale(1.05);
 }
 
-/* Stylized Offline Fallback Gradient if an image fails to load */
 .dome-card.img-fallback {
   background: linear-gradient(135deg, #06394a 0%, #0b7a8c 50%, #031926 100%);
 }
@@ -471,7 +479,7 @@ button {
 }
 
 /* ==========================================================================
-   MINIMAL FLOATING BOTTOM HINT PILL (ONLY EXTRA UI)
+   MINIMAL FLOATING BOTTOM HINT PILL
    ========================================================================== */
 .dome-hint-pill {
   position: fixed;
@@ -503,7 +511,7 @@ button {
 .gallery-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -677,6 +685,18 @@ button {
   .nav-status {
     display: none;
   }
+  .mobile-home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(153, 246, 228, 0.32);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+  }
   .mobile-toggle {
     display: grid;
     width: 42px;
@@ -693,7 +713,7 @@ button {
 
 @media (max-width: 640px) {
   :root {
-    --dome-perspective: 720px;
+    --dome-perspective: 880px;
   }
   .nav {
     top: 10px;
@@ -713,8 +733,8 @@ button {
     height: 38px;
   }
   .dome-card {
-    width: 210px;
-    height: 148px;
+    width: 220px;
+    height: 154px;
     border-radius: 15px;
   }
   .dome-card-title {
@@ -769,9 +789,9 @@ button {
      MATCHING FLOATING LIQUID GLASS PILL NAVBAR
      ======================================================================== -->
 <nav class="nav" id="mainNav" aria-label="Main Navigation">
-  <a class="brand" href="index.html#home">
+  <a class="brand" href="./index.html#home">
     <div class="logo logo-image">
-      <img src="iste-logo.webp" alt="ISTE logo — go to homepage" width="42" height="42" decoding="async" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'logo-fallback\'>ISTE</span>';">
+      <img src="./iste-logo.webp" alt="ISTE logo — go to homepage" width="42" height="42" decoding="async" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'logo-fallback\'>ISTE</span>';">
     </div>
     <div class="brand-copy">
       <strong>ISTE Student Chapter</strong>
@@ -780,32 +800,35 @@ button {
   </a>
 
   <div class="links">
-    <a href="index.html#about">About</a>
-    <a href="index.html#events">Events</a>
-    <a href="index.html#team">Committee</a>
-    <a href="gallery.html" class="active" aria-current="page">Gallery</a>
-    <a href="index.html#contact">Contact</a>
+    <a href="./index.html#home">Home</a>
+    <a href="./index.html#about">About</a>
+    <a href="./index.html#events">Events</a>
+    <a href="./index.html#team">Committee</a>
+    <a href="./gallery.html" class="active" aria-current="page">Gallery</a>
+    <a href="./index.html#contact">Contact</a>
   </div>
 
   <div class="nav-right">
     <div class="nav-status"><i></i> 2026–27 Chapter</div>
-    <a class="nav-cta" href="index.html#contact">Join the Chapter ↗</a>
+    <a class="mobile-home-pill" href="./index.html#home">← Home</a>
+    <a class="nav-cta" href="./index.html#contact">Join the Chapter ↗</a>
     <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation menu" aria-controls="mobileDrawer" aria-expanded="false">☰</button>
   </div>
 </nav>
 
 <!-- Mobile Navigation Drawer -->
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-  <a href="index.html#about" class="drawer-link">About Chapter</a>
-  <a href="index.html#events" class="drawer-link">Events Calendar</a>
-  <a href="index.html#team" class="drawer-link">Committee Hierarchy</a>
-  <a href="gallery.html" class="drawer-link active" aria-current="page">3D Gallery</a>
-  <a href="index.html#contact" class="drawer-link">Contact</a>
-  <a href="index.html#contact" class="drawer-cta drawer-link">Join the Chapter ↗</a>
+  <a href="./index.html#home" class="drawer-link">Home</a>
+  <a href="./index.html#about" class="drawer-link">About Chapter</a>
+  <a href="./index.html#events" class="drawer-link">Events Calendar</a>
+  <a href="./index.html#team" class="drawer-link">Committee Hierarchy</a>
+  <a href="./gallery.html" class="drawer-link active" aria-current="page">3D Gallery</a>
+  <a href="./index.html#contact" class="drawer-link">Contact</a>
+  <a href="./index.html#contact" class="drawer-cta drawer-link">Join the Chapter ↗</a>
 </div>
 
 <!-- ========================================================================
-     FULL-VIEWPORT 30-IMAGE 3D DOME STAGE
+     FULL-VIEWPORT 48-IMAGE 3D DOME STAGE
      ======================================================================== -->
 <main class="dome-viewport" id="domeViewport" aria-label="Interactive 360 degree 3D photo dome">
   <div class="dome-camera" id="domeCamera"></div>
@@ -833,7 +856,7 @@ button {
         </div>
         <h2 class="lightbox-title" id="lightboxTitle">Moment Title</h2>
       </div>
-      <div class="lightbox-counter" id="lightboxCounter">01 / 30</div>
+      <div class="lightbox-counter" id="lightboxCounter">01 / 48</div>
     </div>
   </div>
 </div>
@@ -849,7 +872,7 @@ button {
   'use strict';
 
   /* ========================================================================
-     1. EASY-TO-EDIT 30 IMAGES ARRAY (REPLACE `src` WITH YOUR LOCAL PHOTOS)
+     1. 48 IMAGES ARRAY (REPLACE `src` WITH YOUR REAL PHOTOS LATER)
      ======================================================================== */
   const GALLERY_IMAGES = [
     { title: "Version Beta Hackathon", tag: "Hackathon", date: "Oct 2026", src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80" },
@@ -881,7 +904,25 @@ button {
     { title: "Product Strategy Panel", tag: "Leadership", date: "Oct 2026", src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80" },
     { title: "Neural Vision Workshop", tag: "Deep Tech", date: "Dec 2026", src: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&q=80" },
     { title: "ISTE Annual Awards", tag: "Celebration", date: "Dec 2026", src: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80" },
-    { title: "VIT Chapter Family", tag: "Memories", date: "Dec 2026", src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" }
+    { title: "VIT Chapter Family", tag: "Memories", date: "Dec 2026", src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" },
+    { title: "Robotics Arm Assembly", tag: "Mechatronics", date: "Sep 2026", src: "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=900&q=80" },
+    { title: "System Architecture Talk", tag: "Engineering", date: "Oct 2026", src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" },
+    { title: "Mobile App Jam", tag: "App Dev", date: "Nov 2026", src: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80" },
+    { title: "Quantum Computing Intro", tag: "Research", date: "Dec 2026", src: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80" },
+    { title: "Late Night Bug Hunt", tag: "Hackathon", date: "Oct 2026", src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" },
+    { title: "Creative Media Studio", tag: "Design", date: "Aug 2026", src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80" },
+    { title: "Serverless Edge Lab", tag: "Cloud", date: "Nov 2026", src: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" },
+    { title: "Hardware Soldering Clinic", tag: "Electronics", date: "Sep 2026", src: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80" },
+    { title: "Founder Fireside Q&A", tag: "Startups", date: "Nov 2026", src: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80" },
+    { title: "API & Microservices Day", tag: "Backend", date: "Oct 2026", src: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=900&q=80" },
+    { title: "Campus Innovation Walk", tag: "Expo", date: "Dec 2026", src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80" },
+    { title: "Cyber Defense Simulation", tag: "Security", date: "Nov 2026", src: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80" },
+    { title: "Computer Vision Sprint", tag: "AI / ML", date: "Oct 2026", src: "https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?auto=format&fit=crop&w=900&q=80" },
+    { title: "Student Mentorship Circle", tag: "Community", date: "Sep 2026", src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" },
+    { title: "Embedded Linux Workshop", tag: "Systems", date: "Oct 2026", src: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" },
+    { title: "Tech Fest Stage Crew", tag: "Events", date: "Dec 2026", src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80" },
+    { title: "Prototype Jury Review", tag: "Showcase", date: "Dec 2026", src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" },
+    { title: "ISTE Closing Ceremony", tag: "Highlights", date: "Dec 2026", src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80" }
   ];
 
   /* ========================================================================
@@ -999,37 +1040,39 @@ button {
   }
 
   /* ========================================================================
-     5. 30-IMAGE HARDWARE-ACCELERATED CSS 3D DOME ENGINE
+     5. EXPANDED 48-IMAGE CSS 3D SPHERICAL DOME ENGINE (LARGER RADIUS)
      ======================================================================== */
   const viewport = document.getElementById('domeViewport');
   const cameraEl = document.getElementById('domeCamera');
   const DEG2RAD = Math.PI / 180;
 
-  // Responsive dome radius & perspective
+  // Increased dome radius & matching perspective for a wider, grander 3D room
   function getDomeMetrics() {
     const isMobile = window.innerWidth <= 640;
     return {
-      perspective: isMobile ? 720 : 960,
-      radius: isMobile ? 430 : 560
+      perspective: isMobile ? 880 : 1180,
+      radius: isMobile ? 600 : 820
     };
   }
 
   let metrics = getDomeMetrics();
   const cardNodes = [];
 
-  // Build 30 cards across 3 staggered latitude rings of 10 cards each
+  // 48 cards arranged across 4 staggered latitude rings of 12 cards each (30° per step)
   const RINGS = [
-    { pitchDeg: -23, offsetDeg: 18, count: 10 },
-    { pitchDeg: 0,   offsetDeg: 0,  count: 10 },
-    { pitchDeg: 23,  offsetDeg: 18, count: 10 }
+    { pitchDeg: -30, offsetDeg: 15, count: 12 },
+    { pitchDeg: -10, offsetDeg: 0,  count: 12 },
+    { pitchDeg: 10,  offsetDeg: 15, count: 12 },
+    { pitchDeg: 30,  offsetDeg: 0,  count: 12 }
   ];
 
   let imgIdx = 0;
   RINGS.forEach(ring => {
+    const stepDeg = 360 / ring.count;
     for (let j = 0; j < ring.count && imgIdx < GALLERY_IMAGES.length; j++) {
       const item = GALLERY_IMAGES[imgIdx];
       const currentIdx = imgIdx;
-      const yawDeg = j * 36 + ring.offsetDeg;
+      const yawDeg = j * stepDeg + ring.offsetDeg;
       const pitchDeg = ring.pitchDeg;
 
       const card = document.createElement('div');
@@ -1091,13 +1134,15 @@ button {
 
   let camYaw = 0, targetYaw = 0, yawVel = 0;
   let camPitch = 0, targetPitch = 0, pitchVel = 0;
-  const MAX_PITCH = 36; // Clamped -36deg to +36deg
+  const MAX_PITCH = 42; // Wider vertical range for 4 rings (-42deg to +42deg)
   let lightboxOpen = false;
   let activeLightboxIndex = 0;
 
-  // Natural grab-the-wall pointer/touch drag
+  // Natural grab-the-wall pointer/touch drag (never intercepts navbar or UI clicks)
   viewport.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.nav, .mobile-drawer, a, button')) return;
     if (lightboxOpen) return;
+
     isDragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -1120,8 +1165,7 @@ button {
     lastY = e.clientY;
     totalDragDist += Math.hypot(dx, dy);
 
-    const sens = window.innerWidth <= 640 ? 0.24 : 0.18;
-    // Grab-the-wall direction: drag right -> wall moves right (decrease camYaw); drag down -> wall moves down (increase camPitch)
+    const sens = window.innerWidth <= 640 ? 0.22 : 0.16;
     yawVel = -dx * sens;
     pitchVel = dy * sens;
 
@@ -1137,7 +1181,6 @@ button {
       viewport.releasePointerCapture(e.pointerId);
     }
 
-    // Distinguish click from drag (< 6px movement opens lightbox)
     if (totalDragDist < 6 && clickedCardIndex >= 0 && !lightboxOpen) {
       openLightbox(clickedCardIndex);
     }
@@ -1159,20 +1202,17 @@ button {
       yawVel *= 0.93;
       pitchVel *= 0.90;
 
-      // Gentle idle auto-drift when not dragging
       if (!lightboxOpen) {
-        targetYaw += 0.045;
+        targetYaw += 0.04;
       }
     }
 
     camYaw += (targetYaw - camYaw) * 0.10;
     camPitch += (targetPitch - camPitch) * 0.10;
 
-    // Place camera origin at the eye (+perspective) so user is INSIDE the dome
     cameraEl.style.transform =
       `translateZ(${metrics.perspective}px) rotateX(${camPitch.toFixed(3)}deg) rotateY(${camYaw.toFixed(3)}deg)`;
 
-    // View-space dot product / facing Z relative to current camera yaw & pitch
     const camYawRad = camYaw * DEG2RAD;
     const camPitchRad = camPitch * DEG2RAD;
     const sinCamP = Math.sin(camPitchRad);
@@ -1182,8 +1222,6 @@ button {
       const node = cardNodes[i];
       const relYaw = camYawRad + node.yawRad;
 
-      // View-space Z of the card's unit vector after rotateY(camYaw) then rotateX(camPitch)
-      // facing > 0 means card is in front of the viewer (-Z direction)
       const facing =
         Math.cos(node.pitchRad) * Math.cos(relYaw) * cosCamP -
         Math.sin(node.pitchRad) * sinCamP;
@@ -1193,7 +1231,6 @@ button {
         node.el.style.visibility = 'hidden';
         node.el.style.pointerEvents = 'none';
       } else {
-        // Smooth fade-in from 0.12 -> 0.42 so cards never pop abruptly
         const alpha = Math.min(1, (facing - 0.12) / 0.30);
         node.el.style.opacity = alpha.toFixed(3);
         node.el.style.visibility = 'visible';
